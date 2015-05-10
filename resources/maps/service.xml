@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="GeoLocation"
+    name="Maps"
+    description="--NEEDS DESCRIPTION--"
+    learnMore="https://developers.google.com/maps/documentation/android/"
+    icon="logo_maps_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>

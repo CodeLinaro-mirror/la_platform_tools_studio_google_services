@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="Ads"
+    name="Google AdMob"
+    description="AdMob lets you monetize your app by showing ads tailored to your users."
+    learnMore="https://developers.google.com/mobile-ads-sdk/"
+    icon="logo_admob_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>

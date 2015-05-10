@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="Analytics"
+    name="Safety Net"
+    description="SafetyNet helps you determine if your app will function properly on a device by analyzing its compatibility with the Android platform specifications."
+    learnMore="https://developer.android.com/google/play/safetynet/start.html"
+    icon="logo_play_services_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>

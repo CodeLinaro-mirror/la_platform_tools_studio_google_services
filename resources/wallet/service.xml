@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="Payments"
+    name="Google Wallet"
+    description="--NEEDS DESCRIPTION--"
+    learnMore="https://developers.google.com/wallet/instant-buy/android/tutorial"
+    icon="logo_wallet_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>

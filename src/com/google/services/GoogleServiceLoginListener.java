@@ -22,21 +22,22 @@ import com.intellij.openapi.extensions.Extensions;
 
 /**
  * Listener which is notified when the user logs in or out of Google, exposed to classes in this
- * plugin through the {@link #isLoggedIn()} property.
+ * plugin through the {@link #loggedIn()} property.
  */
 public final class GoogleServiceLoginListener implements GoogleLoginListener {
   public static GoogleServiceLoginListener getInstance() {
     return Extensions.findExtension(GoogleLoginListener.EP_NAME, GoogleServiceLoginListener.class);
   }
 
-  private final BoolValueProperty isLoggedIn = new BoolValueProperty();
 
-  public BoolValueProperty isLoggedIn() {
-    return isLoggedIn;
+  private final BoolValueProperty loggedIn = new BoolValueProperty();
+
+  public BoolValueProperty loggedIn() {
+    return loggedIn;
   }
 
   @Override
   public void statusChanged() {
-    isLoggedIn.set(GoogleLogin.getInstance().isLoggedIn());
+    loggedIn.set(GoogleLogin.getInstance().isLoggedIn());
   }
 }

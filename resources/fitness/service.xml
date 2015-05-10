@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="Fitness"
+    name="Google Fit"
+    description="--NEEDS DESCRIPTION--"
+    learnMore="https://developers.google.com/fit/android/get-started"
+    icon="logo_fitness_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>

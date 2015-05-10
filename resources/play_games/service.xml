@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="Games"
+    name="Play Games Services"
+    description="--NEEDS DESCRIPTION--"
+    learnMore="https://developers.google.com/games/services/android/quickstart"
+    icon="logo_play_games_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>

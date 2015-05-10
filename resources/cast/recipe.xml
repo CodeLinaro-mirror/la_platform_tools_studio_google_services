@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<recipe>
+  <dependency mavenUrl="com.google.android.gms:play-services-cast:${google.play.version}"/>
+</recipe>

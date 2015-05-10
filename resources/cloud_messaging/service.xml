@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="Cloud"
+    name="Google Cloud Messaging"
+    description="--NEEDS DESCRIPTION--"
+    learnMore="https://developer.android.com/google/gcm/gs.html"
+    icon="logo_play_services_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>

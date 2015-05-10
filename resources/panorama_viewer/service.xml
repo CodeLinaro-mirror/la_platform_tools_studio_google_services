@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="Media"
+    name="Google Panorama Viewer"
+    description="--NEEDS DESCRIPTION--"
+    learnMore="http://android-developers.blogspot.com/2012/12/new-google-maps-android-api-now-part-of.html"
+    icon="logo_play_services_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>
