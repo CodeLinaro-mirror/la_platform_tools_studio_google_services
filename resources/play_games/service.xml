@@ -3,7 +3,7 @@
     format="1"
     category="Games"
     name="Play Games Services"
-    description="--NEEDS DESCRIPTION--"
+    description="Allows you to add achievements, leaderboards, multiplayer support, and other game features to your app."
     learnMore="https://developers.google.com/games/services/android/quickstart"
     icon="logo_play_games_color_2x_web_32dp.png"
     execute="recipe.xml">

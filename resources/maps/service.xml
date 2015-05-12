@@ -3,7 +3,7 @@
     format="1"
     category="GeoLocation"
     name="Maps"
-    description="--NEEDS DESCRIPTION--"
+    description="Add maps based on Google Maps data to your app."
     learnMore="https://developers.google.com/maps/documentation/android/"
     icon="logo_maps_color_2x_web_32dp.png"
     execute="recipe.xml">

@@ -3,7 +3,7 @@
     format="1"
     category="Games"
     name="Google Nearby"
-    description="Nearby enables your app to easily discover other devices on a local network and connect to each other and exchange messages in real-time for local multiplayer or multi-screen gaming."
+    description="Enables your app to easily discover other devices on a local network and connect to each other and exchange messages in real-time for local multiplayer or multi-screen gaming."
     learnMore="https://developers.google.com/games/services/android/nearby"
     icon="logo_play_services_color_2x_web_32dp.png"
     execute="recipe.xml">

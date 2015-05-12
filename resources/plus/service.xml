@@ -2,8 +2,8 @@
 <service
     format="1"
     category="Authentication"
-    name="Google Plus"
-    description="--NEEDS DESCRIPTION--"
+    name="Google+ Sign-In"
+    description="Use to ease the implementation of your OAuth app authentication flow."
     learnMore="https://developers.google.com/+/mobile/android/"
     icon="logo_google_plus_color_2x_web_32dp.png"
     execute="recipe.xml">

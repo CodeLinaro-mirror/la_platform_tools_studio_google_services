@@ -3,7 +3,7 @@
     format="1"
     category="Marketing"
     name="App Index"
-    description="--NEEDS DESCRIPTION--"
+    description="Provides a way for you to notify Google of the deep links in your app and add the index content to Google Search results and autocomplete."
     learnMore="https://developers.google.com/app-indexing/webmasters/appindexingapi"
     icon="logo_play_services_color_2x_web_32dp.png"
     execute="recipe.xml">

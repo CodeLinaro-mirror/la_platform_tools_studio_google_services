@@ -3,7 +3,7 @@
     format="1"
     category="Analytics"
     name="Google Analytics"
-    description="Google Analytics lets you measure user interactions with your app across various devices and environments."
+    description="Lets you measure user interactions with your app across various devices and environments."
     learnMore="https://developers.google.com/analytics/devguides/collection/android/v4/"
     icon="logo_analytics_color_2x_web_32dp.png"
     execute="recipe.xml">

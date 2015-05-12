@@ -3,7 +3,7 @@
     format="1"
     category="Cloud"
     name="Google Drive"
-    description="--NEEDS DESCRIPTION--"
+    description="Provides abstractions for managing file content and metadata from Google Drive cloud storage."
     learnMore="https://developers.google.com/drive/android/get-started"
     icon="logo_drive_color_2x_web_32dp.png"
     execute="recipe.xml">
