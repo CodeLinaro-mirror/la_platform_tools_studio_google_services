@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <service
     format="1"
-    category="Cloud"
+    category="Notifications"
     name="Google Cloud Messaging (GCM)"
     description="Allows you to send and receive data between your server and your users' devices."
     learnMore="https://developer.android.com/google/gcm/gs.html"
