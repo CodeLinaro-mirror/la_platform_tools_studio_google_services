@@ -16,6 +16,7 @@
 package com.google.services;
 
 import com.android.tools.idea.ui.properties.core.BoolValueProperty;
+import com.android.tools.idea.ui.properties.core.ObservableBool;
 import com.google.gct.login.GoogleLogin;
 import com.google.gct.login.GoogleLoginListener;
 import com.intellij.openapi.extensions.Extensions;
@@ -29,10 +30,9 @@ public final class GoogleServiceLoginListener implements GoogleLoginListener {
     return Extensions.findExtension(GoogleLoginListener.EP_NAME, GoogleServiceLoginListener.class);
   }
 
-
   private final BoolValueProperty loggedIn = new BoolValueProperty();
 
-  public BoolValueProperty loggedIn() {
+  public ObservableBool loggedIn() {
     return loggedIn;
   }
 
