@@ -30,7 +30,7 @@ public final class CloudMessagingServiceCreator extends DeveloperServiceCreator 
   @NotNull
   @Override
   protected String[] getResources() {
-    return new String[]{"logo_play_services_color_2x_web_32dp.png", "recipe.xml", "service.xml"};
+    return new String[]{"logo_gcm_color_2x_web_32dp.png", "recipe.xml", "service.xml"};
   }
 
   @NotNull

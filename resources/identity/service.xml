@@ -2,7 +2,7 @@
 <service
     format="1"
     category="Authentication"
-    name="Identity"
+    name="Google Sign-In"
     description="A secure authentication system that enables your app users to sign in with their Google account."
     learnMore="https://developers.google.com/identity/sign-in/android/"
     icon="logo_identity_color_2x_web_32dp.png"

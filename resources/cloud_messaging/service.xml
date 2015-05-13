@@ -2,9 +2,9 @@
 <service
     format="1"
     category="Notifications"
-    name="Google Cloud Messaging (GCM)"
+    name="Google Cloud Messaging"
     description="Allows you to send and receive data between your server and your users' devices."
     learnMore="https://developer.android.com/google/gcm/gs.html"
-    icon="logo_play_services_color_2x_web_32dp.png"
+    icon="logo_gcm_color_2x_web_32dp.png"
     execute="recipe.xml">
 </service>

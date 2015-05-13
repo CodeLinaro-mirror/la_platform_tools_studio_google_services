@@ -41,19 +41,8 @@ public final class GoogleServiceCreators implements DeveloperServiceCreators {
     return ImmutableSet.of(
       new AdMobServiceCreator(),
       new AnalyticsServiceCreator(),
-      new AppIndexServiceCreator(),
-      new CastServiceCreator(),
       new CloudMessagingServiceCreator(),
-      new DriveServiceCreator(),
-      new GoogleFitServiceCreator(),
-      new IdentityServiceCreator(),
-      new MapsServiceCreator(),
-      new NearbyServiceCreator(),
-      new PanoramaViewerServiceCreator(),
-      new PlayGamesServiceCreator(),
-      new PlusServiceCreator(),
-      new SafetyNetServiceCreator(),
-      new WalletServiceCreator()
+      new IdentityServiceCreator()
     );
   }
 }
