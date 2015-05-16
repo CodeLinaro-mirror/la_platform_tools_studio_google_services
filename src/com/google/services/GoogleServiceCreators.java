@@ -28,12 +28,14 @@ import java.util.Collection;
  * Extension for Android Studio which provides helpers that initialize Google developer services.
  */
 public final class GoogleServiceCreators implements DeveloperServiceCreators {
-  public static ServiceContext createGoogleServiceContext() {
-    ServiceContext serviceContext = new ServiceContext();
+  /**
+   * Initialize this context with various variables that should be shared by all Google Services,
+   * such as the user's login state and API target.
+   */
+  public static void initializeGoogleContext(ServiceContext serviceContext) {
     // TODO: Get this value from maven?
     serviceContext.putValue("google.play.version", new StringValueProperty("7.3.0"));
     serviceContext.putValue("google.isLoggedIn", GoogleServiceLoginListener.getInstance().loggedIn());
-    return serviceContext;
   }
 
   @Override

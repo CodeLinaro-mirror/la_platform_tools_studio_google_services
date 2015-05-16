@@ -33,9 +33,8 @@ public final class AnalyticsServiceCreator extends DeveloperServiceCreator {
     return new String[]{"logo_analytics_color_2x_web_32dp.png", "recipe.xml", "service.xml"};
   }
 
-  @NotNull
   @Override
-  protected ServiceContext createContext() {
-    return GoogleServiceCreators.createGoogleServiceContext();
+  protected void initializeContext(@NotNull ServiceContext serviceContext) {
+    GoogleServiceCreators.initializeGoogleContext(serviceContext);
   }
 }
