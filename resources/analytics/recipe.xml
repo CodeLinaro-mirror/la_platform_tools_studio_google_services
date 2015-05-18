@@ -1,4 +1,13 @@
 <?xml version="1.0"?>
 <recipe>
   <dependency mavenUrl="com.google.android.gms:play-services-analytics:${google.play.version}"/>
+
+  <merge from="AndroidManifest.xml"
+         to="src/main/AndroidManifest.xml"/>
+
+  <instantiate from="app_tracker.xml.ftl"
+               to="src/main/res/xml/app_tracker.xml"/>
+
+  <instantiate from="AnalyticsTrackers.java.ftl"
+               to="src/main/java/${slashedPackageName(packageName)}/AnalyticsTrackers.java"/>
 </recipe>

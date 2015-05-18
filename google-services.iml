@@ -26,5 +26,16 @@
     <orderEntry type="module" module-name="annotations" />
     <orderEntry type="library" scope="TEST" name="JUnit4" level="project" />
     <orderEntry type="library" scope="TEST" name="fest" level="project" />
+    <orderEntry type="module-library">
+      <library>
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/lib/google-api-services-analytics-v3-rev115-1.20.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="library" name="google-api-java-client" level="project" />
+    <orderEntry type="module" module-name="platform-api" />
   </component>
 </module>
