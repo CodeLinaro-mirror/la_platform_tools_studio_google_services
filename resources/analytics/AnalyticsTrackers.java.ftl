@@ -47,7 +47,7 @@ public final class AnalyticsTrackers {
   private final Context mContext;
 
   /**
-   * Use {@link #getInstance()} instead.
+   * Don't instantiate directly - use {@link #getInstance()} instead.
    */
   private AnalyticsTrackers(Context context) {
     mContext = context.getApplicationContext();

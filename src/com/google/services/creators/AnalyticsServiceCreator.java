@@ -151,7 +151,7 @@ public final class AnalyticsServiceCreator extends DeveloperServiceCreator {
     serviceContext.putAction("google.analytics.createProject", new Runnable() {
       @Override
       public void run() {
-        browse("https://www.google.com/analytics/web/#management/Settings/");
+        browse("https://support.google.com/analytics/answer/1008015");
       }
     });
 
