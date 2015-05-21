@@ -2,6 +2,8 @@
 <recipe>
   <dependency mavenUrl="com.google.android.gms:play-services-analytics:${google.play.version}"/>
 
+  <#assign srcOut = "src/main/java/${slashedPackageName(packageName)}">
+
   <merge from="AndroidManifest.xml"
          to="src/main/AndroidManifest.xml"/>
 
@@ -9,5 +11,7 @@
                to="src/main/res/xml/app_tracker.xml"/>
 
   <instantiate from="AnalyticsTrackers.java.ftl"
-               to="src/main/java/${slashedPackageName(packageName)}/AnalyticsTrackers.java"/>
+               to="${srcOut}/AnalyticsTrackers.java"/>
+
+  <open file="${srcOut}/AnalyticsTrackers.java"/>
 </recipe>
