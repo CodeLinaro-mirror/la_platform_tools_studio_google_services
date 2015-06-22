@@ -25,11 +25,8 @@ import com.android.tools.idea.ui.properties.core.BoolValueProperty;
 import com.android.tools.idea.ui.properties.core.IntValueProperty;
 import com.android.tools.idea.ui.properties.core.ObservableBool;
 import com.android.tools.idea.ui.properties.core.StringValueProperty;
-import com.android.tools.idea.ui.properties.expressions.bool.BooleanExpression;
-import com.android.tools.idea.ui.properties.expressions.bool.BooleanExpressions;
 import com.android.tools.idea.ui.properties.expressions.list.AbstractMapExpression;
 import com.android.tools.idea.ui.properties.expressions.list.SizeExpression;
-import com.android.tools.idea.ui.properties.expressions.string.IsEmptyExpression;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.jackson2.JacksonFactory;
 import com.google.api.services.analytics.Analytics;
@@ -41,7 +38,6 @@ import com.google.gct.login.CredentialedUser;
 import com.google.gct.login.GoogleLogin;
 import com.google.services.GoogleServiceCreators;
 import com.google.services.GoogleServiceLoginListener;
-import com.intellij.util.Consumer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.Callable;
@@ -81,7 +77,7 @@ public final class AnalyticsServiceCreator extends DeveloperServiceCreator {
     myLoggedIn.addWeakListener(myLoginListener);
 
     // Map accounts to account names
-    myBindings.bindList(myAccountNames, new AbstractMapExpression<Account, String>(myAccounts) {
+    myBindings.bind(myAccountNames, new AbstractMapExpression<Account, String>(myAccounts) {
       @NotNull
       @Override
       protected String transform(@NotNull Account account) {
@@ -90,7 +86,7 @@ public final class AnalyticsServiceCreator extends DeveloperServiceCreator {
     });
 
     // Map properties to property names
-    myBindings.bindList(myPropertyNames, new AbstractMapExpression<Webproperty, String>(myProperties) {
+    myBindings.bind(myPropertyNames, new AbstractMapExpression<Webproperty, String>(myProperties) {
       @NotNull
       @Override
       protected String transform(@NotNull Webproperty property) {
