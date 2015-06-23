@@ -74,7 +74,8 @@
     <uiItem
         row="0" col="1"
         type="input"
-        text="${google.analytics.propertyId}"/>
+        text="${google.analytics.propertyId}"
+        enabled="${google.analytics.canEditPropertyId}"/>
   </uiGrid>
 
   <uiGrid colDefinitions="100px,Fit,Fit">

@@ -131,12 +131,18 @@ public final class AnalyticsServiceCreator extends DeveloperServiceCreator {
   protected void initializeContext(@NotNull ServiceContext serviceContext) {
     GoogleServiceCreators.initializeGoogleContext(serviceContext);
 
+    SizeExpression accountSize = new SizeExpression(myAccounts);
     serviceContext.putValue("google.analytics.accounts", myAccountNames);
     serviceContext.putValue("google.analytics.accountIndex", myAccountIndex);
     serviceContext.putValue("google.analytics.properties", myPropertyNames);
     serviceContext.putValue("google.analytics.propertyIndex", myPropertyIndex);
-    serviceContext.putValue("google.analytics.hasNoAccount", new SizeExpression(myAccounts).isEqualTo(0).and(myLoggedIn));
-    serviceContext.putValue("google.analytics.hasAccount", new SizeExpression(myAccounts).isGreaterThan(0));
+    serviceContext.putValue("google.analytics.hasNoAccount", accountSize.isEqualTo(0).and(myLoggedIn));
+    serviceContext.putValue("google.analytics.hasAccount", accountSize.isGreaterThan(0));
+
+    // You are only allowed to edit the property ID if you don't have any analytics properties (or
+    // if you are offline). Otherwise, we want to encourage you to use an existing ID associated
+    // with your account.
+    serviceContext.putValue("google.analytics.canEditPropertyId", accountSize.isEqualTo(0));
 
     serviceContext.putAction("google.analytics.refreshProjects", new Runnable() {
       @Override
