@@ -77,8 +77,17 @@
         text="${google.analytics.propertyId}"/>
   </uiGrid>
 
-  <uiItem
-    type="checkbox"
-    text="Enable Advertising ID"
-    checked="${google.analytics.adsEnabled}"/>
+  <uiGrid colDefinitions="100px,Fit,Fit">
+    <uiItem
+      col="1"
+      type="checkbox"
+      text="Enable Advertising ID"
+      checked="${google.analytics.adsEnabled}"/>
+
+    <uiItem
+      col="2"
+      type="link"
+      text="What's this?"
+      url="https://developers.google.com/analytics/devguides/collection/android/v4/#ad-id"/>
+  </uiGrid>
 </service>
