@@ -9,85 +9,72 @@
     execute="recipe.xml">
 
   <uiGrid colDefinitions="100px,200px" visible="${google.isLoggedOut}">
-    <uiItem
+    <uiLabel
         row="0" col="0"
-        type="label"
         text="Account:"/>
 
-    <uiItem
+    <uiButton
         row="0" col="1"
-        type="button"
         text="Login to Google"
         action="${google.login()}"/>
   </uiGrid>
 
   <uiGrid colDefinitions="100px,Fit,Fit" visible="${google.analytics.hasNoAccount}">
-    <uiItem
+    <uiLabel
         row="0" col="0"
-        type="label"
         text="Accounts:"/>
 
-    <uiItem
+    <uiButton
         row="0" col="1"
-        type="button"
         text="Create Analytics Project"
         action="${google.analytics.createProject()}"/>
 
-    <uiItem
+    <uiButton
       row="0" col="2"
-      type="button"
       text="Refresh"
       action="${google.analytics.refreshProjects()}"/>
   </uiGrid>
 
 
   <uiGrid colDefinitions="100px,250px" visible="${google.analytics.hasAccount}">
-    <uiItem
+    <uiLabel
         row="0" col="0"
-        type="label"
         text="Accounts:"/>
 
-    <uiItem
+    <uiPulldown
         row="0" col="1"
-        type="pulldown"
         list="${google.analytics.accounts}"
         index="${google.analytics.accountIndex}"/>
 
-    <uiItem
+    <uiLabel
         row="1" col="0"
-        type="label"
         text="Properties:"/>
 
-    <uiItem
+    <uiPulldown
         row="1" col="1"
-        type="pulldown"
         list="${google.analytics.properties}"
         index="${google.analytics.propertyIndex}"/>
   </uiGrid>
 
   <uiGrid colDefinitions="100px,200px">
-    <uiItem
+    <uiLabel
         row="0" col="0"
-        type="label"
         text="Property Id:"/>
 
-    <uiItem
+    <uiInput
         row="0" col="1"
-        type="input"
         text="${google.analytics.propertyId}"
         enabled="${google.analytics.canEditPropertyId}"/>
   </uiGrid>
 
   <uiGrid colDefinitions="100px,Fit,Fit">
-    <uiItem
+    <uiCheckbox
       col="1"
-      type="checkbox"
       text="Enable Advertising ID"
       checked="${google.analytics.adsEnabled}"/>
 
-    <uiItem
+    <uiLink
       col="2"
-      type="link"
       text="What's this?"
       url="https://developers.google.com/analytics/devguides/collection/android/v4/#ad-id"/>
   </uiGrid>
