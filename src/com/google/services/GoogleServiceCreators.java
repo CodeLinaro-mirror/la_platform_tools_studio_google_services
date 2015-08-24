@@ -64,6 +64,7 @@ public final class GoogleServiceCreators implements DeveloperServiceCreators {
       new AdMobServiceCreator(),
       new AnalyticsServiceCreator(),
       new CloudMessagingServiceCreator(),
+      new FirebaseServiceCreator(),
       new IdentityServiceCreator()
     );
   }
