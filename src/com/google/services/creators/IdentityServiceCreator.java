@@ -15,12 +15,9 @@
  */
 package com.google.services.creators;
 
-import com.android.tools.idea.structure.services.DeveloperServiceCreator;
-import com.android.tools.idea.structure.services.ServiceContext;
-import com.google.services.GoogleServiceCreators;
 import org.jetbrains.annotations.NotNull;
 
-public final class IdentityServiceCreator extends DeveloperServiceCreator {
+public final class IdentityServiceCreator extends GoogleServiceCreator {
   @NotNull
   @Override
   protected String getResourceRoot() {
@@ -31,10 +28,5 @@ public final class IdentityServiceCreator extends DeveloperServiceCreator {
   @Override
   protected String[] getResources() {
     return new String[]{"logo_identity_color_2x_web_32dp.png", "recipe.xml", "service.xml"};
-  }
-
-  @Override
-  protected void initializeContext(@NotNull ServiceContext serviceContext) {
-    GoogleServiceCreators.initializeGoogleContext(serviceContext);
   }
 }

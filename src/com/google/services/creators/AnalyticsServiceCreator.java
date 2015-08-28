@@ -15,7 +15,6 @@
  */
 package com.google.services.creators;
 
-import com.android.tools.idea.structure.services.DeveloperServiceCreator;
 import com.android.tools.idea.structure.services.ServiceContext;
 import com.android.tools.idea.ui.properties.BindingsManager;
 import com.android.tools.idea.ui.properties.InvalidationListener;
@@ -36,13 +35,12 @@ import com.google.api.services.analytics.model.Webproperties;
 import com.google.api.services.analytics.model.Webproperty;
 import com.google.gct.login.CredentialedUser;
 import com.google.gct.login.GoogleLogin;
-import com.google.services.GoogleServiceCreators;
 import com.google.services.GoogleServiceLoginListener;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.Callable;
 
-public final class AnalyticsServiceCreator extends DeveloperServiceCreator {
+public final class AnalyticsServiceCreator extends GoogleServiceCreator {
 
   private final ObservableBool myLoggedIn = GoogleServiceLoginListener.getInstance().loggedIn();
   private final ObservableList<Account> myAccounts = new ObservableList<Account>();
@@ -128,9 +126,7 @@ public final class AnalyticsServiceCreator extends DeveloperServiceCreator {
   }
 
   @Override
-  protected void initializeContext(@NotNull ServiceContext serviceContext) {
-    GoogleServiceCreators.initializeGoogleContext(serviceContext);
-
+  protected void initializeAdditionalContext(@NotNull ServiceContext serviceContext) {
     SizeExpression accountSize = new SizeExpression(myAccounts);
     serviceContext.putValue("google.analytics.accounts", myAccountNames);
     serviceContext.putValue("google.analytics.accountIndex", myAccountIndex);

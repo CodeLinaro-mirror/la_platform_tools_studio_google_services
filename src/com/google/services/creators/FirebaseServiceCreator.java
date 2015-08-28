@@ -16,8 +16,6 @@
 package com.google.services.creators;
 
 import com.android.tools.idea.structure.services.DeveloperServiceCreator;
-import com.android.tools.idea.structure.services.ServiceContext;
-import com.google.services.GoogleServiceCreators;
 import org.jetbrains.annotations.NotNull;
 
 public final class FirebaseServiceCreator extends DeveloperServiceCreator {
