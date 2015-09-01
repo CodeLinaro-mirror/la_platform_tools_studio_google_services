@@ -19,6 +19,7 @@ import com.android.tools.idea.structure.services.DeveloperServiceCreator;
 import com.android.tools.idea.structure.services.DeveloperServiceCreators;
 import com.google.common.collect.ImmutableSet;
 import com.google.services.creators.*;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
 
@@ -28,6 +29,7 @@ import java.util.Collection;
  */
 public final class GoogleServiceCreators implements DeveloperServiceCreators {
   @Override
+  @NotNull
   public Collection<? extends DeveloperServiceCreator> getCreators() {
     return ImmutableSet.of(
       new AdMobServiceCreator(),

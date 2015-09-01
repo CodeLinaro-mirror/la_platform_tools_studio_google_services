@@ -33,7 +33,7 @@ import static com.android.tools.idea.ui.properties.expressions.bool.BooleanExpre
 public abstract class GoogleServiceCreator extends DeveloperServiceCreator {
   @Override
   protected final void initializeContext(@NotNull ServiceContext serviceContext) {
-    String version = DeveloperServiceCreator.getHighestVersion("com.google.android.gms", "play-services");
+    String version = getHighestVersion("com.google.android.gms", "play-services", serviceContext);
     if (version == null) {
       version = "+";
     }
