@@ -39,4 +39,9 @@ public final class GoogleServiceCreators implements DeveloperServiceCreators {
       new IdentityServiceCreator()
     );
   }
+
+  @Override
+  public String getDeveloperServiceCreatorsId() {
+    return "DeveloperServices.Google";
+  }
 }
