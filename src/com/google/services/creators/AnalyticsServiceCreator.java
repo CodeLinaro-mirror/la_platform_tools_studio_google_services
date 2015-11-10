@@ -24,7 +24,7 @@ import com.android.tools.idea.ui.properties.core.BoolValueProperty;
 import com.android.tools.idea.ui.properties.core.IntValueProperty;
 import com.android.tools.idea.ui.properties.core.ObservableBool;
 import com.android.tools.idea.ui.properties.core.StringValueProperty;
-import com.android.tools.idea.ui.properties.expressions.list.AbstractMapExpression;
+import com.android.tools.idea.ui.properties.expressions.list.MapExpression;
 import com.android.tools.idea.ui.properties.expressions.list.SizeExpression;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.jackson2.JacksonFactory;
@@ -75,7 +75,7 @@ public final class AnalyticsServiceCreator extends GoogleServiceCreator {
     myLoggedIn.addWeakListener(myLoginListener);
 
     // Map accounts to account names
-    myBindings.bind(myAccountNames, new AbstractMapExpression<Account, String>(myAccounts) {
+    myBindings.bind(myAccountNames, new MapExpression<Account, String>(myAccounts) {
       @NotNull
       @Override
       protected String transform(@NotNull Account account) {
@@ -84,7 +84,7 @@ public final class AnalyticsServiceCreator extends GoogleServiceCreator {
     });
 
     // Map properties to property names
-    myBindings.bind(myPropertyNames, new AbstractMapExpression<Webproperty, String>(myProperties) {
+    myBindings.bind(myPropertyNames, new MapExpression<Webproperty, String>(myProperties) {
       @NotNull
       @Override
       protected String transform(@NotNull Webproperty property) {
