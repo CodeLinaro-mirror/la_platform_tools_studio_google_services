@@ -18,7 +18,7 @@ package com.google.services.creators;
 import com.android.tools.idea.structure.services.ServiceContext;
 import com.android.tools.idea.ui.properties.BindingsManager;
 import com.android.tools.idea.ui.properties.InvalidationListener;
-import com.android.tools.idea.ui.properties.Observable;
+import com.android.tools.idea.ui.properties.ObservableValue;
 import com.android.tools.idea.ui.properties.collections.ObservableList;
 import com.android.tools.idea.ui.properties.core.BoolValueProperty;
 import com.android.tools.idea.ui.properties.core.IntValueProperty;
@@ -58,7 +58,7 @@ public final class AnalyticsServiceCreator extends GoogleServiceCreator {
   @SuppressWarnings("FieldCanBeLocal") // Declared as field to prevent weak reference collection
   private final InvalidationListener myLoginListener = new InvalidationListener() {
     @Override
-    protected void onInvalidated(@NotNull Observable sender) {
+    protected void onInvalidated(@NotNull ObservableValue<?> sender) {
       if (myLoggedIn.get()) {
         refreshProjects();
       }
@@ -94,7 +94,7 @@ public final class AnalyticsServiceCreator extends GoogleServiceCreator {
 
     myAccountIndex.addListener(new InvalidationListener() {
       @Override
-      protected void onInvalidated(@NotNull Observable sender) {
+      protected void onInvalidated(@NotNull ObservableValue<?> sender) {
         if (myAccountIndex.get() >= 0) {
           refreshProperties();
         }
@@ -103,7 +103,7 @@ public final class AnalyticsServiceCreator extends GoogleServiceCreator {
 
     myPropertyIndex.addListener(new InvalidationListener() {
       @Override
-      protected void onInvalidated(@NotNull Observable sender) {
+      protected void onInvalidated(@NotNull ObservableValue<?> sender) {
         if (myPropertyIndex.get() >= 0) {
           //noinspection ConstantConditions
           myPropertyId.set(myProperties.get(myPropertyIndex.get()).getId());
