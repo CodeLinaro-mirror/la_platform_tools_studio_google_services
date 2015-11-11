@@ -1,4 +1,4 @@
 <?xml version="1.0"?>
 <recipe>
-  <dependency mavenUrl="com.google.android.gms:play-services-identity:${google.play.version}"/>
+  <dependency mavenUrl="com.google.android.gms:play-services-auth:${google.play.version}"/>
 </recipe>
