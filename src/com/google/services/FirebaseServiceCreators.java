@@ -13,20 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.google.services.creators;
+package com.google.services;
 
-import org.jetbrains.annotations.NotNull;
+import com.google.services.creators.FileServiceCreators;
 
-public final class AdMobServiceCreator extends GoogleServiceCreator {
-  @NotNull
+/**
+ * Firebase Service Creators that loads creators from a specific xml file.
+ */
+public class FirebaseServiceCreators extends FileServiceCreators {
+
   @Override
-  protected String getResourceRoot() {
-    return "/admob";
+  protected String getResourceConfigFileName() {
+    return "/firebase_service_bundle.xml";
   }
 
-  @NotNull
   @Override
-  protected String[] getResources() {
-    return new String[]{"logo_admob_color_2x_web_32dp.png", "recipe.xml", "service.xml"};
+  public String getDeveloperServiceCreatorsId() {
+    return "DeveloperServices.Firebase";
   }
 }

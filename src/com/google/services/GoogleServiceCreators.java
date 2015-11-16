@@ -27,17 +27,10 @@ import java.util.Collection;
  * Extension for Android Studio which provides helpers that initialize developer services related
  * to the Google brand.
  */
-public final class GoogleServiceCreators implements DeveloperServiceCreators {
+public final class GoogleServiceCreators extends FileServiceCreators {
   @Override
-  @NotNull
-  public Collection<? extends DeveloperServiceCreator> getCreators() {
-    return ImmutableSet.of(
-      new AdMobServiceCreator(),
-      new AnalyticsServiceCreator(),
-      new CloudMessagingServiceCreator(),
-      new FirebaseServiceCreator(),
-      new IdentityServiceCreator()
-    );
+  protected String getResourceConfigFileName() {
+    return "/google_service_bundle.xml";
   }
 
   @Override

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<servicebundle name="Firebase" format="1">
+  <!-- TODO: Comment in when Zhi re-adds the resources -->
+  <!-- service name="Firebase Core"
+           resourceRoot="/firebase_core">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <resource>firebase_icon_16.png</resource>
+    <resource>firebase_icon_16@2x.png</resource>
+  </service>
+  <service name="Firebase Config"
+           resourceRoot="/firebase_config">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <resource>lib_config_light_on_32.png</resource>
+    <resource>lib_config_light_on_32@2x.png</resource>
+  </service>
+  <service name="Firebase AppInvites" resourceRoot="/firebase_appinvites">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <resource>lib_invites_light_on_32.png</resource>
+    <resource>lib_invites_light_on_32@2x.png</resource>
+  </service>
+  <service name="Firebase GCM" resourceRoot="/firebase_gcm">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <resource>lib_notifications_light_on_32.png</resource>
+    <resource>lib_notifications_light_on_32@2x.png</resource>
+  </service -->
+</servicebundle>
