@@ -34,7 +34,17 @@ public final class GoogleServiceCreators extends FileServiceCreators {
   }
 
   @Override
-  public String getDeveloperServiceCreatorsId() {
+  public String getBundleId() {
     return "DeveloperServices.Google";
+  }
+
+  @Override
+  public String getBundleName() {
+    return "Google Services";
+  }
+
+  @Override
+  public String getBundleContentRoot() {
+    return "https://developers.google.com/experimental/";
   }
 }
