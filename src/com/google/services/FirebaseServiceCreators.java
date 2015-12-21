@@ -28,7 +28,17 @@ public class FirebaseServiceCreators extends FileServiceCreators {
   }
 
   @Override
-  public String getDeveloperServiceCreatorsId() {
+  public String getBundleId() {
     return "DeveloperServices.Firebase";
+  }
+
+  @Override
+  public String getBundleName() {
+    return "Firebase";
+  }
+
+  @Override
+  public String getBundleContentRoot() {
+    return "https://developers.google.com/";
   }
 }
