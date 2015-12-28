@@ -35,6 +35,7 @@
 
   <extensions defaultExtensionNs="com.android.tools.idea.structure.services">
     <developerServiceCreators implementation="com.google.services.GoogleServiceCreators"/>
+    <developerServiceCreators implementation="com.google.services.FirebaseServiceCreators"/>
   </extensions>
 
   <extensions defaultExtensionNs="com.google.gct.login">

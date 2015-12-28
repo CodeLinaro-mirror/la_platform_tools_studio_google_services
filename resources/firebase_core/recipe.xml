@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<recipe>
+  <dependency mavenUrl="com.firebase:firebase-client-android:2.3.1"/>
+
+  <merge from="AndroidManifest.xml"
+         to="src/main/AndroidManifest.xml"/>
+</recipe>
