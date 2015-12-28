@@ -17,19 +17,9 @@
 <service
     format="1"
     category="Cloud"
-    name="Firebase Core"
-    description="TODO: update. Firebase is a complete platform for building mobile and web applications."
-    learnMore="https://www.firebase.com/docs/android/android-studio-quickstart.html"
-    icon="firebase@4x.png"
+    name="Analytics (Required)"
+    description="Free, unlimited analytics for your mobile app. This library is require to use Firebase."
+    learnMore="https://developers.google.com/firebase/docs/analytics/analytics-android"
+    icon="firebase_icon_16.png"
     execute="recipe.xml">
-
-  <uiGrid colDefinitions="Fit,Fit">
-    <uiLabel
-        row="0" col="0"
-        text="Continue configuration by following the instructions "/>
-    <uiLink
-        row="0" col="1"
-        text="here"
-        url="https://www.firebase.com/docs/android/android-studio-quickstart.html"/>
-  </uiGrid>
 </service>
