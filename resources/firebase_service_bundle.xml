@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
-<servicebundle name="Firebase" format="1">
-  <!-- TODO: Comment in when Zhi re-adds the resources -->
+<!-- TODO: Add remote configuration location, much of this should be fallback only -->
+<servicebundle name="Firebase"
+               format="1"
+               id="DeveloperServices.Firebase"
+               contentRoot="https://developers.google.com/">
   <service name="Firebase Core"
            resourceRoot="/firebase_core">
     <resource>service.xml</resource>

@@ -14,7 +14,11 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License.
   -->
-<servicebundle name="Google Developer Services" format="1">
+<!-- TODO: Add remote configuration location, much of this should be fallback only -->
+<servicebundle name="Google Services"
+               format="1"
+               id="DeveloperServices.Google"
+               contentRoot="https://developers.google.com/experimental/">
   <service name="Admob"
            resourceRoot="/admob">
     <resource>service.xml</resource>
