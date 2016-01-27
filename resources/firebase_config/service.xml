@@ -20,6 +20,6 @@
     name="Remote Config"
     description="Store and manage dynamic app configuration variables remotely."
     learnMore="https://developers.google.com/firebase/docs/remote-config/"
-    icon="library_config_20.png"
+    icon="library_config_20@2x.png"
     execute="recipe.xml">
 </service>

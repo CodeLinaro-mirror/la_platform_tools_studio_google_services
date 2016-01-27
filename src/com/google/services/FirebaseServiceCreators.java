@@ -16,29 +16,85 @@
 package com.google.services;
 
 import com.google.services.creators.FileServiceCreators;
+import com.google.services.firebase.FeaturesPanel;
+import com.google.services.firebase.TutorialBundle;
+import com.intellij.openapi.diagnostic.Logger;
+
+import javax.xml.bind.JAXBException;
+import java.awt.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URL;
 
 /**
  * Firebase Service Creators that loads creators from a specific xml file.
  */
 public class FirebaseServiceCreators extends FileServiceCreators {
 
-  @Override
-  protected String getResourceConfigFileName() {
-    return "/firebase_service_bundle.xml";
+  private static final String SERVICE_CONFIG_FILENAME = "/firebase_service_bundle.xml";
+  private static final String TUTORIAL_CONFIG_FILENAME = "/firebase_tutorial_bundle.xml";
+
+  private static Logger getLog() {
+    return Logger.getInstance(FirebaseServiceCreators.class);
   }
 
+  @Override
+  public Component getPanel() {
+
+    return new FeaturesPanel(getBundle());
+  }
+
+  private TutorialBundle getBundle() {
+    TutorialBundle bundle = null;
+    URL resource = getClass().getResource(TUTORIAL_CONFIG_FILENAME);
+    if (resource == null) {
+      throw new RuntimeException(
+        String.format("Could not find service file %1$s", TUTORIAL_CONFIG_FILENAME));
+    }
+
+    InputStream inputStream = null;
+    InputStreamReader inputStreamReader = null;
+    try {
+      inputStream = resource.openStream();
+      inputStreamReader = new InputStreamReader(inputStream);
+      bundle = TutorialBundle.parse(inputStreamReader);
+    }
+    catch (IOException e) {
+      throw new RuntimeException("Unable to parse " + TUTORIAL_CONFIG_FILENAME +
+                                 " to read services configuration.", e);
+    }
+    catch (JAXBException e) {
+      throw new RuntimeException(e);
+    }
+    finally {
+      try {
+        if (inputStreamReader != null) inputStreamReader.close();
+      }
+      catch (Exception e) {
+        getLog().warn(e);
+      }
+      try {
+        if (inputStream != null) inputStream.close();
+      }
+      catch (Exception e) {
+        getLog().warn(e);
+      }
+    }
+    return bundle;
+  }
+
+  // TODO: Write integration test to ensure all implementors of
+  // {@code DeveloperServiceCreators} are handleable by
+  // {@code DeveloperServicesSidePanel}.
   @Override
   public String getBundleId() {
     return "DeveloperServices.Firebase";
   }
 
   @Override
-  public String getBundleName() {
-    return "Firebase";
-  }
-
-  @Override
-  public String getBundleContentRoot() {
-    return "https://developers.google.com/";
+  protected String getResourceConfigFileName() {
+    return SERVICE_CONFIG_FILENAME;
   }
 }
+

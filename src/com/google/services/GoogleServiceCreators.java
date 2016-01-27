@@ -19,8 +19,11 @@ import com.android.tools.idea.structure.services.DeveloperServiceCreator;
 import com.android.tools.idea.structure.services.DeveloperServiceCreators;
 import com.google.common.collect.ImmutableSet;
 import com.google.services.creators.*;
+import com.google.services.google.GoogleServicesPanel;
 import org.jetbrains.annotations.NotNull;
 
+import javax.swing.*;
+import java.util.ArrayList;
 import java.util.Collection;
 
 /**
@@ -28,9 +31,12 @@ import java.util.Collection;
  * to the Google brand.
  */
 public final class GoogleServiceCreators extends FileServiceCreators {
+
+  private static final String SERVICE_CONFIG_FILENAME = "/google_service_bundle.xml";
+
   @Override
   protected String getResourceConfigFileName() {
-    return "/google_service_bundle.xml";
+    return SERVICE_CONFIG_FILENAME;
   }
 
   @Override
@@ -39,12 +45,8 @@ public final class GoogleServiceCreators extends FileServiceCreators {
   }
 
   @Override
-  public String getBundleName() {
-    return "Google Services";
-  }
-
-  @Override
-  public String getBundleContentRoot() {
-    return "https://developers.google.com/experimental/";
+  public JTabbedPane getPanel() {
+    // Stub.
+    return new GoogleServicesPanel();
   }
 }

@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<!--
+  ~ Copyright (C) 2016 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!-- TODO: Add remote configuration location, much of this should be fallback only -->
+<tutorialBundle name="Firebase"
+               minPluginVersion="1"
+               format="1"
+               id="DeveloperServices.Firebase"
+               contentRoot="https://developers.google.com/">
+  <welcome><![CDATA[<b>Firebase</b> is a platform from Google that helps you optimize your app, engage your userbase, and grow your revenue.]]></welcome>
+  <learnMoreLink>https://developers.google.com/firebase/</learnMoreLink>
+  <feature name="Analytics"
+           resourceRoot="/firebase_core">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <description>Free, unlimited analytics for your mobile app. This library is required to use Firebase.</description>
+  </feature>
+  <feature name="App Invites" resourceRoot="/firebase_appinvites">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <description>
+      <![CDATA[Let your app users invite their friends via email or SMS.]]>
+    </description>
+    <tutorial label="Get Started with App Invites"
+              remoteLink="https://developers.google.com/firebase/docs/invites/android"
+              remoteLinkLabel="Web version"
+              key="appInvites_getStarted">
+      <description><![CDATA[This tutorial gets you set up with App Invites basics, allowing your users to invite their friends to install your app.]]></description>
+      <!-- TODO: Determine how to leverage the same content in multiple
+        locations. The below 2 steps may be common across multiple
+        tutorials -->
+      <step label="Connect your project to Firebase">
+        <stepElement>
+          <action label="Sign in and Connect to Firebase"
+                  actionPerformed="??"
+                  stateManager="??"
+                  successMessage="Connected to Firebase project"
+                  editAction=""
+          />
+        </stepElement>
+      </step>
+      <step label="Add Firebase libraries to build.gradle">
+        <stepElement>
+          <action label="Add Dependencies"
+                  actionPerformed="??"
+                  stateManager="??"
+                  successMessage="Dependencies set up correctly"
+                  editAction=""
+          />
+        </stepElement>
+      </step>
+      <step label="Launch the intent">
+        <stepElement>
+          <section><![CDATA[Start by building an Intent using the <a href="https://developers.google.com/android/reference/com/google/android/gms/appinvite/AppInviteInvitation.IntentBuilder">AppInviteInvitation.IntentBuilder</a> class.]]></section>
+        </stepElement>
+        <stepElement>
+          <code><![CDATA[private void onInviteClicked() {
+    Intent intent = new AppInviteInvitation.IntentBuilder(getString(R.string.invitation_title))
+            .setMessage(getString(R.string.invitation_message))
+            .setDeepLink(Uri.parse(getString(R.string.invitation_deep_link)))
+            .setCustomImage(Uri.parse(getString(R.string.invitation_custom_image)))
+            .setCallToActionText(getString(R.string.invitation_cta))
+            .build();
+    startActivityForResult(intent, REQUEST_INVITE);
+}]]></code>
+        </stepElement>
+        <stepElement>
+          <section>Copy this code to your button's click listener.</section>
+        </stepElement>
+      </step>
+      <step label="Listen for results">
+        <stepElement>
+          <section><![CDATA[Once the user selects the contacts to invite, invites are sent via email or SMS. Your app then receives a callback to <a href="http://developer.android.com/intl/pt-br/reference/android/app/Activity.html#onActivityResult(int, int, android.content.Intent)">onActivityResult.]]></section>
+        </stepElement>
+        <stepElement>
+          <code><![CDATA[@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    Log.d(TAG, "onActivityResult: requestCode=" + requestCode + ", resultCode=" + resultCode);
+
+    if (requestCode == REQUEST_INVITE) {
+        if (resultCode == RESULT_OK) {
+            // Check how many invitations were sent and log a message
+            // The ids array contains the unique invitation ids for each invitation sent
+            // (one for each contact select by the user). You can use these for analytics
+            // as the ID will be consistent on the sending and receiving devices.
+            String[] ids = AppInviteInvitation.getInvitationIds(resultCode, data);
+            Log.d(TAG, getString(R.string.sent_invitations_fmt, ids.length));
+        } else {
+            // Sending failed or it was canceled, show failure message to the user
+            showMessage(getString(R.string.send_failed));
+        }
+    }
+}]]></code>
+        </stepElement>
+      </step>
+    </tutorial>
+    <tutorial label="Customize Invitations" key="appInvites_customizeInvitations"></tutorial>
+    <tutorial label="Integrate with Analytics" key="appInvites_analytics"></tutorial>
+  </feature>
+  <feature name="Notifications" resourceRoot="/firebase_gcm">
+    <description>Engage users through contextual, timely and relevant push messages.</description>
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+  </feature>
+  <feature name="Remote Config"
+           resourceRoot="/firebase_config">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <description>Store and manage dynamic app configuration variables remotely.</description>
+  </feature>
+</tutorialBundle>

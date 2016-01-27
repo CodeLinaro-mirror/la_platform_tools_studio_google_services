@@ -20,6 +20,6 @@
     name="Analytics (Required)"
     description="Free, unlimited analytics for your mobile app. This library is require to use Firebase."
     learnMore="https://developers.google.com/firebase/docs/analytics/analytics-android"
-    icon="firebase_icon_16.png"
+    icon="firebase_icon_16@2x.png"
     execute="recipe.xml">
 </service>

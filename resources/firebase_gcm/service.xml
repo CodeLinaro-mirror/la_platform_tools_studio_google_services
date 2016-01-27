@@ -20,6 +20,6 @@
     name="Notifications"
     description="Engage users through contextual, timely and relevant push messages."
     learnMore="https://developers.google.com/firebase/docs/notifications/"
-    icon="library_notifications_20.png"
+    icon="library_notifications_20@2x.png"
     execute="recipe.xml">
 </service>

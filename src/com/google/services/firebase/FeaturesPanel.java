@@ -1,0 +1,106 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.google.services.firebase;
+
+
+import com.intellij.openapi.diagnostic.Logger;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Entry point for the complete set of services and tutorials associated with
+ * Firebase. Initializes presentation data from xml and arranges into cards for
+ * navigation purposes.
+ *
+ * TODO: Attempt to move any presentation logic into a form.
+ */
+public class FeaturesPanel extends JPanel implements ItemListener, ActionListener {
+  private static Logger getLog() {
+    return Logger.getInstance(FeaturesPanel.class);
+  }
+
+  private JPanel myCards;
+  private CardLayout myCardLayout;
+  private final List myCardKeys = new ArrayList<String>();
+  private TutorialBundle myTutorialBundle;
+
+  public FeaturesPanel(TutorialBundle bundle) {
+    myTutorialBundle = bundle;
+
+    setLayout(new BorderLayout());
+    // TODO: Not dark-theme safe. Extract out into a convenience class or find
+    // a more stable way of handling colors.
+    setBackground(Color.WHITE);
+
+    myCardLayout = new CardLayout();
+    myCards = new JPanel(myCardLayout);
+    myCards.setOpaque(false);
+    myCardLayout.setVgap(0);
+
+    // NOTE: the card labels cannot be from an enum since the views will be
+    // built up from xml.
+    addCard(new TutorialChooser(this, myTutorialBundle), "chooser");
+
+    // Add all tutorial cards.
+    for (TutorialBundle.Feature feature : myTutorialBundle.getFeatures()) {
+      for (TutorialBundle.Tutorial tutorial : feature.getTutorials()) {
+        addCard(new TutorialCard(this, tutorial), tutorial.getKey());
+      }
+    }
+    add(myCards);
+  }
+
+  private void addCard(Component c, String key) {
+    myCards.add(c, key);
+    myCardKeys.add(key);
+  }
+
+  // TODO: Determine if this should just throw instead, we're not navigating via
+  // controls that surface this event.
+  @Override
+  public void itemStateChanged(ItemEvent e) {
+    CardLayout cl = (CardLayout)(myCards.getLayout());
+    cl.show(myCards, (String)e.getItem());
+  }
+
+  // TODO: Update breadcrumbs when we have them.
+  // TODO: Update the tab label? Or remove label from current view and have each responsible
+  @Override
+  public void actionPerformed(ActionEvent e) {
+    Object source = e.getSource();
+    if (source instanceof TutorialButton) {
+      TutorialButton t = (TutorialButton)e.getSource();
+      String key = t.getKey();
+      if (!myCardKeys.contains(key)) {
+        throw new RuntimeException("No views exist with key: " + key);
+      }
+      myCardLayout.show(myCards, key);
+      getLog().debug("Received request to navigate to view with key: " + key);
+    }
+    else {
+      throw new RuntimeException("Unhandled action, \"" + e.getActionCommand() + "\".");
+    }
+  }
+
+
+}
