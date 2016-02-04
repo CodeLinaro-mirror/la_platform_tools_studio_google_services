@@ -42,6 +42,10 @@
     <googleLoginListener implementation="com.google.services.GoogleServiceLoginListener"/>
   </extensions>
 
+  <extensions defaultExtensionNs="com.android.logcat">
+    <filterProvider implementation="com.google.services.FirebaseLogcatFilterProvider"/>
+  </extensions>
+
   <application-components>
     <!-- Add your application components here -->
   </application-components>
