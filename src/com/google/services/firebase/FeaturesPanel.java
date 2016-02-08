@@ -41,7 +41,7 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
 
   private JPanel myCards;
   private CardLayout myCardLayout;
-  private final List myCardKeys = new ArrayList<String>();
+  private final List<String> myCardKeys = new ArrayList<String>();
   private TutorialBundle myTutorialBundle;
 
   public FeaturesPanel(TutorialBundle bundle) {

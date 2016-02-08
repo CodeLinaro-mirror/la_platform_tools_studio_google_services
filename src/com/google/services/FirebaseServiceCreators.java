@@ -19,6 +19,7 @@ import com.google.services.creators.FileServiceCreators;
 import com.google.services.firebase.FeaturesPanel;
 import com.google.services.firebase.TutorialBundle;
 import com.intellij.openapi.diagnostic.Logger;
+import org.jetbrains.annotations.NotNull;
 
 import javax.xml.bind.JAXBException;
 import java.awt.*;
@@ -39,6 +40,7 @@ public class FirebaseServiceCreators extends FileServiceCreators {
     return Logger.getInstance(FirebaseServiceCreators.class);
   }
 
+  @NotNull
   @Override
   public Component getPanel() {
 
@@ -87,6 +89,7 @@ public class FirebaseServiceCreators extends FileServiceCreators {
   // TODO: Write integration test to ensure all implementors of
   // {@code DeveloperServiceCreators} are handleable by
   // {@code DeveloperServicesSidePanel}.
+  @NotNull
   @Override
   public String getBundleId() {
     return "DeveloperServices.Firebase";
