@@ -50,7 +50,7 @@ public class TutorialButton extends JButton {
 
     Font font = getFont();
     setFont(new Font(font.getFontName(), Font.BOLD, font.getSize()));
-    setForeground(Color.BLUE);
+    setForeground(UIUtils.getLinkColor());
     setCursor(new Cursor(Cursor.HAND_CURSOR));
   }
 

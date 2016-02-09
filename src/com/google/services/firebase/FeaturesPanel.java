@@ -48,9 +48,7 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
     myTutorialBundle = bundle;
 
     setLayout(new BorderLayout());
-    // TODO: Not dark-theme safe. Extract out into a convenience class or find
-    // a more stable way of handling colors.
-    setBackground(Color.WHITE);
+    setBackground(UIUtils.getBackgroundColor());
 
     myCardLayout = new CardLayout();
     myCards = new JPanel(myCardLayout);
