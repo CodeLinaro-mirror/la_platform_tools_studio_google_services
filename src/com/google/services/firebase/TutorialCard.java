@@ -75,8 +75,7 @@ public class TutorialCard extends CardViewPanel {
 
     JPanel stepContainer = new JPanel();
     stepContainer.setLayout(new GridBagLayout());
-    // Unclear why this is necessary, seems that wrapping in a scroller resets background.
-    stepContainer.setBackground(Color.WHITE);
+    stepContainer.setOpaque(false);
 
     stepContainer.setAlignmentX(LEFT_ALIGNMENT);
     GridBagConstraints c = new GridBagConstraints();
@@ -98,7 +97,7 @@ public class TutorialCard extends CardViewPanel {
     // TODO: Common glue treatment for GridBagLayout, move to a helper.
     GridBagConstraints glueConstraints = new GridBagConstraints();
     glueConstraints.gridx = 0;
-    glueConstraints.gridy = c.gridy + 1;
+    glueConstraints.gridy = c.gridy;
     glueConstraints.gridwidth = 1;
     glueConstraints.gridheight = 1;
     glueConstraints.weightx = 0;
@@ -110,9 +109,12 @@ public class TutorialCard extends CardViewPanel {
     glueConstraints.ipady = 0;
     stepContainer.add(Box.createVerticalGlue(), glueConstraints);
 
-    JBScrollPane contentsScroller = new JBScrollPane(stepContainer);
-    contentsScroller.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY));
+    JBScrollPane contentsScroller = new JBScrollPane();
+    contentsScroller.setViewportView(stepContainer);
+    contentsScroller.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UIUtils.getSeparatorColor()));
+    contentsScroller.setViewportBorder(BorderFactory.createEmptyBorder());
     contentsScroller.setOpaque(false);
+    contentsScroller.getViewport().setOpaque(false);
     contentsScroller.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
     add(contentsScroller, BorderLayout.CENTER);
 

@@ -16,6 +16,7 @@
 package com.google.services.firebase;
 
 import com.intellij.ui.BrowserHyperlinkListener;
+import com.intellij.ui.components.JBScrollPane;
 
 import javax.swing.*;
 import javax.swing.text.BadLocationException;
@@ -65,10 +66,9 @@ public class TutorialChooser extends CardViewPanel {
 
     // NOTE: BoxLayout doesn't work because the sub elements are greedy and
     // there's no way to add a greedy filler with BoxLayout.
-    JPanel services = new JPanel();
+    NaturalWidthScrollClient services = new NaturalWidthScrollClient();
     services.setLayout(new GridBagLayout());
     services.setOpaque(false);
-    services.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Color.GRAY));
 
     services.setAlignmentX(LEFT_ALIGNMENT);
     GridBagConstraints c = new GridBagConstraints();
@@ -101,11 +101,12 @@ public class TutorialChooser extends CardViewPanel {
     glueConstraints.ipady = 0;
     services.add(Box.createVerticalGlue(), glueConstraints);
 
-    // TODO: Add an encapsulating JBScrollPane when text wrapping is solved.
-    // When adding a scroll pane, it uses the desired width of the inner
-    // element and creates a horizontal scroll bar rather than shrinking the
-    // inner element and wrapping.
-    add(services, BorderLayout.CENTER);
+    JBScrollPane serviceScroller = new JBScrollPane(services);
+    serviceScroller.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UIUtils.getSeparatorColor()));
+    serviceScroller.setViewportBorder(BorderFactory.createEmptyBorder());
+    serviceScroller.setOpaque(false);
+    serviceScroller.getViewport().setOpaque(false);
+    add(serviceScroller, BorderLayout.CENTER);
   }
 
   /**
@@ -117,6 +118,45 @@ public class TutorialChooser extends CardViewPanel {
    */
   private FeatureEntryPoint createServiceEntryPoint(TutorialBundle.Feature feature) {
     return new FeatureEntryPoint(feature, myListener);
+  }
+
+  /**
+   * A basic scroll-savvy client that fits to width and scrolls vertically.
+   *
+   * TODO: Pull this out into a light-weight reusable class for this type of
+   * scroll behavior.
+   */
+  private class NaturalWidthScrollClient extends JPanel implements Scrollable {
+
+
+    @Override
+    public Dimension getPreferredScrollableViewportSize() {
+      return getPreferredSize();
+    }
+
+    // TODO: Make this be proportional to container size.
+    @Override
+    public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
+      return 20;
+    }
+
+    // TODO: Make this be proportional to container size.
+    @Override
+    public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
+      return 100;
+    }
+
+    // Never scroll horizontally, instead force resize.
+    @Override
+    public boolean getScrollableTracksViewportWidth() {
+      return true;
+    }
+
+    // Use default vertical scroll behavior.
+    @Override
+    public boolean getScrollableTracksViewportHeight() {
+      return false;
+    }
   }
 
 }

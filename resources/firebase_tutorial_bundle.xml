@@ -84,7 +84,7 @@
       </step>
       <step label="Listen for results">
         <stepElement>
-          <section><![CDATA[Once the user selects the contacts to invite, invites are sent via email or SMS. Your app then receives a callback to <a href="http://developer.android.com/intl/pt-br/reference/android/app/Activity.html#onActivityResult(int, int, android.content.Intent)">onActivityResult.]]></section>
+          <section><![CDATA[Once the user selects the contacts to invite, invites are sent via email or SMS. Your app then receives a callback to <a href="http://developer.android.com/intl/pt-br/reference/android/app/Activity.html#onActivityResult(int, int, android.content.Intent)">onActivityResult</a>.]]></section>
         </stepElement>
         <stepElement>
           <code><![CDATA[@Override

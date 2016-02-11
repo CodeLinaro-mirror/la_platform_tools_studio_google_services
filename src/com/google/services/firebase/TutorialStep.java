@@ -51,17 +51,19 @@ public class TutorialStep extends JPanel {
     myStep = step;
     myContents = new JPanel();
     setOpaque(false);
-
     setLayout(new GridBagLayout());
 
+    // TODO: Consider the setup being in the ctors of customer inner classes.
     initStepNumber();
     initLabel();
+    initStepContentsContainer();
 
     for (TutorialBundle.StepElement element : step.getStepElements()) {
       // element is a wrapping node to preserve order in a heterogenous list,
       // hence switching over type.
       switch (element.getType()) {
         case SECTION:
+          // TODO: Make a custom inner class to handle this.
           JTextPane section = new JTextPane();
           section.setEditable(false);
           section.setOpaque(false);
@@ -92,20 +94,9 @@ public class TutorialStep extends JPanel {
           myContents.add(actionButton);
           break;
         case CODE:
-          JTextPane code = new JTextPane();
-          code.setEditable(false);
-          code.setBackground(Color.WHITE);
-          code.setPreferredSize(new Dimension(10000, 100));
+          CodePane code = new CodePane();
           code.setText(element.getCode());
-          code.setMargin(new Insets(5, 5, 5, 5));
-          code.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
-
-          JBScrollPane codeScroller = new JBScrollPane(code);
-          codeScroller.setBorder(BorderFactory.createMatteBorder(1, 1, 1, 1, Color.lightGray));
-          // TODO: Determine why the scroller is not expanding with the height
-          // of the inner content.
-          // Fix the height at 100px for now.
-          codeScroller.setMinimumSize(new Dimension(1, 100));
+          NaturalHeightScrollPane codeScroller = new NaturalHeightScrollPane(code);
           myContents.add(codeScroller);
           break;
         default:
@@ -114,7 +105,6 @@ public class TutorialStep extends JPanel {
       // Add 10px spacing between elements.
       myContents.add(Box.createRigidArea(new Dimension(0, 10)));
     }
-    initStepContentsContainer();
   }
 
   /**
@@ -204,7 +194,7 @@ public class TutorialStep extends JPanel {
       RoundRectangle2D round = new RoundRectangle2D.Float(x, y, width - 1, height - 1, r, r);
       Container parent = c.getParent();
       if (parent != null) {
-        g2.setColor(Color.WHITE);
+        g2.setColor(UIUtils.getBackgroundColor());
         Area corner = new Area(new Rectangle2D.Float(x, y, width, height));
         corner.subtract(new Area(round));
         g2.fill(corner);
@@ -224,6 +214,72 @@ public class TutorialStep extends JPanel {
       insets.left = insets.right = 2;
       insets.top = insets.bottom = 2;
       return insets;
+    }
+  }
+
+  /**
+   * A text pane designed to display code samples, this should live inside a
+   * {@code NaturalHeightScrollPane} to render properly.
+   *
+   * TODO: While this generally avoids wrapping, it still does in some
+   * scenario. Either fix via code properties or render the contents as html.
+   */
+  private class CodePane extends JTextPane {
+
+    public CodePane() {
+      setEditable(false);
+      setOpaque(false);
+      setMargin(new Insets(5, 5, 5, 5));
+      setFont(new Font(Font.MONOSPACED, Font.PLAIN, 10));
+    }
+
+    // Always scroll horizontally, avoids text wrapping.
+    @Override
+    public boolean getScrollableTracksViewportWidth() {
+      return false;
+    }
+  }
+
+  /**
+   * A scrollpane that uses natural height of the contents up to a max height.
+   * This addresses issues where it reports the correct preferred size but
+   * does not grow unless you set a minimum height.
+   *
+   * TODO: If reused, ensure all ctors init, max height is settable, etc.
+   */
+  private class NaturalHeightScrollPane extends JBScrollPane {
+    private final static int MAX_HEIGHT = 500;
+
+    public NaturalHeightScrollPane(Component view) {
+      super(view);
+      init();
+    }
+
+    private void init() {
+      // TODO: If reused elsewhere, the border may not be appropriate.
+      setBorder(BorderFactory.createMatteBorder(1, 1, 1, 1, UIUtils.getSeparatorColor()));
+      setViewportBorder(BorderFactory.createEmptyBorder());
+      setOpaque(false);
+      getViewport().setOpaque(false);
+
+      // TODO: Find a cleaner way to manage this display such that we don't
+      // game the min height and preferred size.
+
+      // Due to the scroll pane default rendering with 0 height regardless
+      // of the preferred height of the child, override the minimum to be a
+      // calculated value that is the natural height inside the bounds of a
+      // maximum and minimum height.
+      Dimension preferred = getViewport().getView().getPreferredSize();
+      // Code typically overflows width and we need to account for the
+      // scrollbar height.
+      int trackHeight = getHorizontalScrollBar().getPreferredSize().height;
+      int height = Math.min(MAX_HEIGHT, preferred.height + trackHeight);
+      setMinimumSize(new Dimension(1,height));
+      // Due to the encapsulating scroller using the sum of the preferred
+      // heights of it's children to size the scroll size, reset the
+      // preferred size to the actual size so that it doesn't allocate extra space.
+      // Note that this changes the behavior in some cases as some
+      setPreferredSize(new Dimension(preferred.width, height));
     }
   }
 }
