@@ -15,8 +15,11 @@
  */
 package com.google.services.firebase;
 
+import com.intellij.icons.AllIcons;
 import com.intellij.ui.BrowserHyperlinkListener;
+import com.intellij.ui.Gray;
 import com.intellij.ui.components.JBScrollPane;
+import com.intellij.util.ui.UIUtil;
 
 import javax.swing.*;
 import javax.swing.text.BadLocationException;
@@ -42,12 +45,10 @@ public class TutorialCard extends CardViewPanel {
     // TODO: Migrate this somewhere central.
     String font = getFont().getFamily();
 
-    JTextPane description = new JTextPane();
-    description.setOpaque(false);
-    description.setContentType("text/html");
-    description.setEditable(false);
-    description.setMargin(new Insets(0, 0, 0, 0));
-    description.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, true);
+    // TODO: Add a short label to the xml and use that here instead.
+    add(new HeaderNav(tutorial.getLabel(), myListener), BorderLayout.NORTH);
+
+    TutorialDescription description = new TutorialDescription();
     HTMLDocument doc = (HTMLDocument)description.getDocument();
     HTMLEditorKit editorKit = (HTMLEditorKit)description.getEditorKit();
     // TODO: Migrate common markup and css to a constant somewhere central.
@@ -69,15 +70,11 @@ public class TutorialCard extends CardViewPanel {
     catch (IOException e) {
       e.printStackTrace();
     }
-    // Enable links opening in the default browser.
-    description.addHyperlinkListener(BrowserHyperlinkListener.INSTANCE);
-    add(description, BorderLayout.NORTH);
 
-    JPanel stepContainer = new JPanel();
-    stepContainer.setLayout(new GridBagLayout());
-    stepContainer.setOpaque(false);
-
-    stepContainer.setAlignmentX(LEFT_ALIGNMENT);
+    JPanel contents = new JPanel();
+    contents.setLayout(new GridBagLayout());
+    contents.setOpaque(false);
+    contents.setAlignmentX(LEFT_ALIGNMENT);
     GridBagConstraints c = new GridBagConstraints();
     c.gridx = 0;
     c.gridy = 0;
@@ -86,40 +83,102 @@ public class TutorialCard extends CardViewPanel {
     c.anchor = GridBagConstraints.NORTHWEST;
     c.insets = new Insets(0, 0, 5, 0);
 
+    contents.add(description, c);
+    c.gridy++;
+
     // Add each of the tutorial steps in order.
     int numericLabel = 1;
     for (TutorialBundle.Step step : tutorial.getSteps()) {
       TutorialStep stepDisplay = new TutorialStep(step, numericLabel);
-      stepContainer.add(stepDisplay, c);
+      contents.add(stepDisplay, c);
       c.gridy++;
       numericLabel++;
     }
-    // TODO: Common glue treatment for GridBagLayout, move to a helper.
-    GridBagConstraints glueConstraints = new GridBagConstraints();
-    glueConstraints.gridx = 0;
-    glueConstraints.gridy = c.gridy;
-    glueConstraints.gridwidth = 1;
-    glueConstraints.gridheight = 1;
-    glueConstraints.weightx = 0;
-    glueConstraints.weighty = 1;
-    glueConstraints.anchor = GridBagConstraints.NORTH;
-    glueConstraints.fill = GridBagConstraints.BOTH;
-    glueConstraints.insets = new Insets(0, 0, 0, 0);
-    glueConstraints.ipadx = 0;
-    glueConstraints.ipady = 0;
-    stepContainer.add(Box.createVerticalGlue(), glueConstraints);
+
+    GridBagConstraints glueConstraints = UIUtils.getVerticalGlueConstraints(c.gridy);
+    contents.add(Box.createVerticalGlue(), glueConstraints);
+    c.gridy++;
+
+    contents.add(new FooterNav(), c);
 
     JBScrollPane contentsScroller = new JBScrollPane();
-    contentsScroller.setViewportView(stepContainer);
+    contentsScroller.setViewportView(contents);
     contentsScroller.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UIUtils.getSeparatorColor()));
     contentsScroller.setViewportBorder(BorderFactory.createEmptyBorder());
     contentsScroller.setOpaque(false);
     contentsScroller.getViewport().setOpaque(false);
     contentsScroller.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
     add(contentsScroller, BorderLayout.CENTER);
+  }
 
-    // TODO: Remove this in favor of the header having a back navigation.
-    TutorialButton backButton = new TutorialButton("back", "chooser", myListener);
-    add(backButton, BorderLayout.SOUTH);
+  private class TutorialDescription extends JTextPane {
+    TutorialDescription() {
+      super();
+      setOpaque(false);
+      setContentType("text/html");
+      setEditable(false);
+      setMargin(new Insets(0, 0, 0, 0));
+      putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, true);
+      setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UIUtils.getSeparatorColor()));
+
+      // Enable links opening in the default browser.
+      addHyperlinkListener(BrowserHyperlinkListener.INSTANCE);
+    }
+  }
+
+  /**
+   * A fixed header component to be displayed above tutorial cards. This control serves as:
+   *   rudimentary breadcrumbs
+   *   a title for the card
+   *   navigation back to the root view
+   *
+   * TODO: Consider stealing more from NavBarPanel.
+   */
+  private class HeaderNav extends JPanel {
+
+    public static final String ROOT_TITLE = "Firebase >";
+
+    HeaderNav(String location, ActionListener listener) {
+      super();
+      setLayout(new FlowLayout(FlowLayout.LEADING));
+      setBorder(BorderFactory.createEmptyBorder());
+
+      add(new BackButton(ROOT_TITLE));
+
+      JLabel label = new JLabel(location);
+      // TODO: Color stolen from ContentTabLabel passive label color, find a better fit.
+      label.setForeground(UIUtil.isUnderDarcula() ? UIUtil.getLabelDisabledForeground() : Gray._75);
+      add(label);
+    }
+  }
+
+  private class FooterNav extends JPanel {
+    private static final String BACK_LABEL = "Back to Firebase";
+
+    FooterNav() {
+      super();
+      setLayout(new FlowLayout(FlowLayout.LEADING));
+      setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UIUtils.getSeparatorColor()));
+      setOpaque(false);
+      add(new BackButton(BACK_LABEL));
+    }
+
+  }
+
+  private class BackButton extends NavigationButton {
+
+    public BackButton(String label) {
+      super(label, TutorialChooser.NAVIGATION_KEY, myListener);
+      setIcon(AllIcons.Actions.Back);
+      setHorizontalTextPosition(AbstractButton.RIGHT);
+      setContentAreaFilled(false);
+      setBorderPainted(false);
+      setBorder(null);
+      setOpaque(false);
+      setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+      Font font = getFont();
+      setFont(new Font(font.getFontName(), Font.BOLD, font.getSize()));
+    }
   }
 }

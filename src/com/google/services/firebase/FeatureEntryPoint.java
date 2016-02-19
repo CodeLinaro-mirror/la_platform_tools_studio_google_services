@@ -170,9 +170,8 @@ public class FeatureEntryPoint extends JPanel {
 
   private void addTutorial(String label, String key) {
     TutorialButton t = new TutorialButton(label, key, myListener);
-    // NOTE: This influences overall top margins for the block.
-    myTutorialsList.add(Box.createRigidArea(new Dimension(0, 10)));
     myTutorialsList.add(t);
+    myTutorialsList.add(Box.createRigidArea(new Dimension(0, 10)));
     myTutorials.add(t);
   }
 

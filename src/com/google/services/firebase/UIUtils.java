@@ -46,4 +46,28 @@ public class UIUtils {
     return UI.getColor("link.foreground");
   }
 
+  public static GridBagConstraints getVerticalGlueConstraints(int gridy) {
+    return getVerticalGlueConstraints(gridy, 1);
+  }
+
+  /**
+   * Gets a common set of constraints for vertical glue to fill remaining space. New instances created as caller may need to override some
+   * values.
+   */
+  public static GridBagConstraints getVerticalGlueConstraints(int gridy, int gridwidth) {
+    GridBagConstraints glueConstraints = new GridBagConstraints();
+    glueConstraints.gridx = 0;
+    glueConstraints.gridy = gridy;
+    glueConstraints.gridwidth = gridwidth;
+    glueConstraints.gridheight = 1;
+    glueConstraints.weightx = 0;
+    glueConstraints.weighty = 1;
+    glueConstraints.anchor = GridBagConstraints.NORTH;
+    glueConstraints.fill = GridBagConstraints.BOTH;
+    glueConstraints.insets = new Insets(0, 0, 0, 0);
+    glueConstraints.ipadx = 0;
+    glueConstraints.ipady = 0;
+    return glueConstraints;
+  }
+
 }
