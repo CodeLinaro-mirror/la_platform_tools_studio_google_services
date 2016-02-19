@@ -15,7 +15,6 @@
  */
 package com.google.services.firebase;
 
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
@@ -27,34 +26,22 @@ import java.awt.event.ActionListener;
  *
  * TODO: Investigate migrating display properties to a form.
  * TODO: If we have further button-as-link treatments, extract that portion out
- *   into a new class.
+ * into a new class, just leaving the insets here.
  */
-public class TutorialButton extends JButton {
-  private String myLabel;
-  private String myKey;
-  private ActionListener myListener;
+public class TutorialButton extends NavigationButton {
 
   public TutorialButton(String label, String key, ActionListener listener) {
-    super(label);
-
-    myLabel = label;
-    myKey = key;
-    myListener = listener;
+    super(label, key, listener);
 
     setMargin(new Insets(50, 10, 10, 10));
     setContentAreaFilled(false);
     setBorderPainted(false);
     setBorder(null);
     setOpaque(false);
-    addActionListener(myListener);
 
     Font font = getFont();
     setFont(new Font(font.getFontName(), Font.BOLD, font.getSize()));
     setForeground(UIUtils.getLinkColor());
     setCursor(new Cursor(Cursor.HAND_CURSOR));
-  }
-
-  public String getKey() {
-    return myKey;
   }
 }

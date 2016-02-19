@@ -34,6 +34,11 @@ import java.io.IOException;
  */
 public class TutorialChooser extends CardViewPanel {
 
+  /**
+   * Card navigation key, should be used with {@code NavigationButton} to navigate to this view.
+   */
+  public static final String NAVIGATION_KEY = "chooser";
+
   public TutorialChooser(ActionListener listener, TutorialBundle bundle) {
     super(listener);
     // TODO: Migrate this somewhere central.
@@ -79,7 +84,7 @@ public class TutorialChooser extends CardViewPanel {
     c.anchor = GridBagConstraints.NORTHWEST;
 
     for (TutorialBundle.Feature feature : bundle.getFeatures()) {
-      FeatureEntryPoint entryPoint = createServiceEntryPoint(feature);
+      FeatureEntryPoint entryPoint = createFeatureEntryPoint(feature);
       services.add(entryPoint, c);
       // Increment constraints for next service.
       c.gridy += 1;
@@ -116,7 +121,7 @@ public class TutorialChooser extends CardViewPanel {
    * @param service The service to summarize.
    * @return The component to render.
    */
-  private FeatureEntryPoint createServiceEntryPoint(TutorialBundle.Feature feature) {
+  private FeatureEntryPoint createFeatureEntryPoint(TutorialBundle.Feature feature) {
     return new FeatureEntryPoint(feature, myListener);
   }
 

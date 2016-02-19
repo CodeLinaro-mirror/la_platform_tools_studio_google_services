@@ -35,15 +35,10 @@ import java.util.List;
  * TODO: Attempt to move any presentation logic into a form.
  */
 public class FeaturesPanel extends JPanel implements ItemListener, ActionListener {
-  private static Logger getLog() {
-    return Logger.getInstance(FeaturesPanel.class);
-  }
-
+  private final List<String> myCardKeys = new ArrayList<String>();
   private JPanel myCards;
   private CardLayout myCardLayout;
-  private final List<String> myCardKeys = new ArrayList<String>();
   private TutorialBundle myTutorialBundle;
-
   public FeaturesPanel(TutorialBundle bundle) {
     myTutorialBundle = bundle;
 
@@ -68,6 +63,10 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
     add(myCards);
   }
 
+  private static Logger getLog() {
+    return Logger.getInstance(FeaturesPanel.class);
+  }
+
   private void addCard(Component c, String key) {
     myCards.add(c, key);
     myCardKeys.add(key);
@@ -86,8 +85,8 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
   @Override
   public void actionPerformed(ActionEvent e) {
     Object source = e.getSource();
-    if (source instanceof TutorialButton) {
-      TutorialButton t = (TutorialButton)e.getSource();
+    if (source instanceof NavigationButton) {
+      NavigationButton t = (NavigationButton)e.getSource();
       String key = t.getKey();
       if (!myCardKeys.contains(key)) {
         throw new RuntimeException("No views exist with key: " + key);

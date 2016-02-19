@@ -91,6 +91,7 @@ public class TutorialStep extends JPanel {
         case ACTION:
           // TODO: Make the button actually do something based on action props.
           JButton actionButton = new JButton(element.getAction().getLabel());
+          actionButton.setOpaque(false);
           myContents.add(actionButton);
           break;
         case CODE:
@@ -274,7 +275,7 @@ public class TutorialStep extends JPanel {
       // scrollbar height.
       int trackHeight = getHorizontalScrollBar().getPreferredSize().height;
       int height = Math.min(MAX_HEIGHT, preferred.height + trackHeight);
-      setMinimumSize(new Dimension(1,height));
+      setMinimumSize(new Dimension(1, height));
       // Due to the encapsulating scroller using the sum of the preferred
       // heights of it's children to size the scroll size, reset the
       // preferred size to the actual size so that it doesn't allocate extra space.
