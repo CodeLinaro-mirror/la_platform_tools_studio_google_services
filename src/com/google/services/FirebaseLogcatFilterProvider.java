@@ -26,12 +26,8 @@ import java.util.regex.Pattern;
 
 public final class FirebaseLogcatFilterProvider implements LogcatFilterProvider {
 
-  private static final AndroidLogcatFilter FILTER = new AndroidLogcatFilter("Firebase",
-                                                                            null,
-                                                                            null,
-                                                                            Pattern.compile("com\\.google\\.firebase\\..*"),
-                                                                            (String)null,
-                                                                            null);
+  private static final AndroidLogcatFilter FILTER =
+    new AndroidLogcatFilter.Builder("Firebase").setPackagePattern(Pattern.compile("com\\.google\\.firebase\\..*")).build();
 
   @NotNull
   @Override
