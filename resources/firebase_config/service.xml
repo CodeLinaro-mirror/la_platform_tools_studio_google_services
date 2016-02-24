@@ -18,6 +18,7 @@
     format="1"
     category="Cloud"
     name="Remote Config"
+    id="firebase.remote_config"
     description="Store and manage dynamic app configuration variables remotely."
     learnMore="https://developers.google.com/firebase/docs/remote-config/"
     icon="library_config_20@2x.png"

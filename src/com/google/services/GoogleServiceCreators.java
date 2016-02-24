@@ -15,11 +15,13 @@
  */
 package com.google.services;
 
+import com.android.tools.idea.structure.services.DeveloperService;
 import com.google.services.creators.FileServiceCreators;
 import com.google.services.google.GoogleServicesPanel;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
+import java.util.Map;
 
 /**
  * Extension for Android Studio which provides helpers that initialize developer services related
@@ -41,7 +43,7 @@ public final class GoogleServiceCreators extends FileServiceCreators {
 
   @NotNull
   @Override
-  public JTabbedPane getPanel() {
+  public JTabbedPane getPanel(Map<String, DeveloperService> serviceMap) {
     // Stub.
     return new GoogleServicesPanel();
   }
