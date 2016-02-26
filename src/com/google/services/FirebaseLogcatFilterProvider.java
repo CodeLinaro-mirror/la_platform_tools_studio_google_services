@@ -17,6 +17,7 @@ package com.google.services;
 
 import com.android.ddmlib.ClientData;
 import com.android.tools.idea.logcat.AndroidLogcatFilter;
+import com.android.tools.idea.logcat.DefaultAndroidLogcatFilter;
 import com.android.tools.idea.logcat.LogcatFilterProvider;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,7 +28,7 @@ import java.util.regex.Pattern;
 public final class FirebaseLogcatFilterProvider implements LogcatFilterProvider {
 
   private static final AndroidLogcatFilter FILTER =
-    new AndroidLogcatFilter.Builder("Firebase").setPackagePattern(Pattern.compile("com\\.google\\.firebase\\..*")).build();
+    new DefaultAndroidLogcatFilter.Builder("Firebase").setPackagePattern(Pattern.compile("com\\.google\\.firebase\\..*")).build();
 
   @NotNull
   @Override
