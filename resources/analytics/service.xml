@@ -3,7 +3,6 @@
     format="1"
     category="Analytics"
     name="Google Analytics"
-    id="google_analytics"
     description="Lets you measure user interactions with your app across various devices and environments."
     learnMore="https://developers.google.com/analytics/"
     icon="logo_analytics_color_2x_web_32dp.png"

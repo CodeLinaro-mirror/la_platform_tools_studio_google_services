@@ -27,7 +27,6 @@ import javax.swing.text.StyledDocument;
 import javax.swing.text.html.HTMLDocument;
 import javax.swing.text.html.HTMLEditorKit;
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
@@ -47,7 +46,7 @@ public class TutorialStep extends JPanel {
   private final TutorialBundle.Step myStep;
   private final JPanel myContents;
 
-  TutorialStep(TutorialBundle.Step step, int index, ActionListener listener) {
+  TutorialStep(TutorialBundle.Step step, int index) {
     myIndex = index;
     myStep = step;
     myContents = new JPanel();
@@ -90,14 +89,8 @@ public class TutorialStep extends JPanel {
           myContents.add(section);
           break;
         case ACTION:
-          TutorialBundle.Action action = element.getAction();
-          // TODO: Encapsulate ActionButton in a StatefulAction that can display either the text/icon/edit-link OR the button.
-          // TODO: Create an ActionManger that we use to check state + listen to module changes (or accept signals to update from someone
-          // else who's listening) and causes the StatefulAction to update state.
-          // TODO: When the action has been performed, update state/display.
-
-          ActionButton actionButton =
-            new ActionButton(action.getLabel(), action.getActionPerformed(), action.getActionArgument(), listener);
+          // TODO: Make the button actually do something based on action props.
+          JButton actionButton = new JButton(element.getAction().getLabel());
           actionButton.setOpaque(false);
           myContents.add(actionButton);
           break;

@@ -46,7 +46,7 @@
       <step label="Connect your project to Firebase">
         <stepElement>
           <action label="Sign in and Connect to Firebase"
-                  actionPerformed="connect"
+                  actionPerformed="??"
                   stateManager="??"
                   successMessage="Connected to Firebase project"
                   editAction=""
@@ -56,8 +56,7 @@
       <step label="Add Firebase libraries to build.gradle">
         <stepElement>
           <action label="Add Dependencies"
-                  actionPerformed="add_dependencies"
-                  actionArgument="firebase.app_invites"
+                  actionPerformed="??"
                   stateManager="??"
                   successMessage="Dependencies set up correctly"
                   editAction=""
