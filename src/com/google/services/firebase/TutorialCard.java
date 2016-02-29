@@ -89,7 +89,7 @@ public class TutorialCard extends CardViewPanel {
     // Add each of the tutorial steps in order.
     int numericLabel = 1;
     for (TutorialBundle.Step step : tutorial.getSteps()) {
-      TutorialStep stepDisplay = new TutorialStep(step, numericLabel, listener);
+      TutorialStep stepDisplay = new TutorialStep(step, numericLabel);
       contents.add(stepDisplay, c);
       c.gridy++;
       numericLabel++;

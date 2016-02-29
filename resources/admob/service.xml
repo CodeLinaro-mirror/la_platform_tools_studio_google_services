@@ -3,7 +3,6 @@
     format="1"
     category="Ads"
     name="AdMob"
-    id="admob"
     description="Lets you monetize your app by showing ads tailored to your users."
     learnMore="https://developers.google.com/mobile-ads-sdk/"
     icon="logo_admob_color_2x_web_32dp.png"

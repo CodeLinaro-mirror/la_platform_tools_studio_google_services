@@ -18,7 +18,6 @@
     format="1"
     category="Cloud"
     name="App Invites"
-    id="firebase.app_invites"
     description="Let your app users invite their friends via email or SMS."
     learnMore="https://developers.google.com/firebase/docs/invites/android"
     icon="library_invites_20@2x.png"
