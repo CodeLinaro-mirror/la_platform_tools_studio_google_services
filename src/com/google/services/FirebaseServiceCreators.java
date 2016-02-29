@@ -15,11 +15,13 @@
  */
 package com.google.services;
 
+import com.android.tools.idea.structure.services.DeveloperService;
 import com.google.services.creators.FileServiceCreators;
 import com.google.services.firebase.FeaturesPanel;
 import com.google.services.firebase.TutorialBundle;
 import com.intellij.openapi.diagnostic.Logger;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.xml.bind.JAXBException;
 import java.awt.*;
@@ -27,6 +29,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URL;
+import java.util.Map;
 
 /**
  * Firebase Service Creators that loads creators from a specific xml file.
@@ -42,9 +45,9 @@ public class FirebaseServiceCreators extends FileServiceCreators {
 
   @NotNull
   @Override
-  public Component getPanel() {
+  public Component getPanel(@Nullable Map<String, DeveloperService> serviceMap) {
 
-    return new FeaturesPanel(getBundle());
+    return new FeaturesPanel(getBundle(), serviceMap);
   }
 
   private TutorialBundle getBundle() {
