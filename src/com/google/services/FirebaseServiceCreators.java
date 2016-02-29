@@ -15,6 +15,7 @@
  */
 package com.google.services;
 
+import com.android.tools.idea.structure.services.DeveloperServiceMap;
 import com.google.services.creators.FileServiceCreators;
 import com.google.services.firebase.FeaturesPanel;
 import com.google.services.firebase.TutorialBundle;
@@ -42,9 +43,9 @@ public class FirebaseServiceCreators extends FileServiceCreators {
 
   @NotNull
   @Override
-  public Component getPanel() {
+  public Component getPanel(@NotNull DeveloperServiceMap serviceMap) {
 
-    return new FeaturesPanel(getBundle());
+    return new FeaturesPanel(getBundle(), serviceMap);
   }
 
   private TutorialBundle getBundle() {

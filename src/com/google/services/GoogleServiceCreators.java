@@ -15,6 +15,7 @@
  */
 package com.google.services;
 
+import com.android.tools.idea.structure.services.DeveloperServiceMap;
 import com.google.services.creators.FileServiceCreators;
 import com.google.services.google.GoogleServicesPanel;
 import org.jetbrains.annotations.NotNull;
@@ -41,7 +42,7 @@ public final class GoogleServiceCreators extends FileServiceCreators {
 
   @NotNull
   @Override
-  public JTabbedPane getPanel() {
+  public JTabbedPane getPanel(@NotNull DeveloperServiceMap serviceMap) {
     // Stub.
     return new GoogleServicesPanel();
   }

@@ -15,7 +15,6 @@
  */
 package com.google.services.firebase;
 
-import com.android.tools.idea.structure.services.DeveloperServiceCreator;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import org.jetbrains.annotations.NotNull;
@@ -361,6 +360,8 @@ public class TutorialBundle {
 
     @XmlAttribute(name = "actionPerformed") private String myActionPerformed;
 
+    @XmlAttribute(name = "actionArgument") private String myActionArgument;
+
     @XmlAttribute(name = "stateManager") private String myStateManager;
 
     @XmlAttribute(name = "successMessage") private String mySuccessMessage;
@@ -373,6 +374,10 @@ public class TutorialBundle {
 
     public String getActionPerformed() {
       return myActionPerformed;
+    }
+
+    public String getActionArgument() {
+      return myActionArgument;
     }
 
     public String getStateManager() {
@@ -392,6 +397,7 @@ public class TutorialBundle {
       return "Action{" +
              "myLabel='" + myLabel + "'" +
              ", myActionPerformed='" + myActionPerformed + "'" +
+             ", myActionArgument='" + myActionArgument + "'" +
              ", myStateManager='" + myStateManager + "'" +
              ", mySuccessMessage='" + mySuccessMessage + "'" +
              ", myEditAction='" + myEditAction + "'" +
