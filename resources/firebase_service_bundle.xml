@@ -18,6 +18,12 @@
     <resource>library_config_20.png</resource>
     <resource>library_config_20@2x.png</resource>
   </service>
+  <service name="Firebase AppIndexing" resourceRoot="/firebase_appindexing">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <resource>library_appindexing_20.png</resource>
+    <resource>library_appindexing_20@2x.png</resource>
+  </service>
   <service name="Firebase AppInvites" resourceRoot="/firebase_appinvites">
     <resource>service.xml</resource>
     <resource>recipe.xml</resource>

@@ -17,17 +17,133 @@
 
 <!-- TODO: Add remote configuration location, much of this should be fallback only -->
 <tutorialBundle name="Firebase"
-               minPluginVersion="1"
-               format="1"
-               id="DeveloperServices.Firebase"
-               contentRoot="https://developers.google.com/">
-  <welcome><![CDATA[<b>Firebase</b> is a platform from Google that helps you optimize your app, engage your userbase, and grow your revenue.]]></welcome>
+                minPluginVersion="1"
+                format="1"
+                id="DeveloperServices.Firebase"
+                contentRoot="https://developers.google.com/">
+  <welcome><![CDATA[<b>Firebase</b> is a platform from Google that helps you optimize your app, engage your user base, and grow your revenue.]]></welcome>
   <learnMoreLink>https://developers.google.com/firebase/</learnMoreLink>
   <feature name="Analytics"
            resourceRoot="/firebase_core">
     <resource>service.xml</resource>
     <resource>recipe.xml</resource>
     <description>Free, unlimited analytics for your mobile app. This library is required to use Firebase.</description>
+  </feature>
+  <feature name="App Indexing"
+           resourceRoot="/firebase_appindexing">
+    <resource>service.xml</resource>
+    <resource>recipe.xml</resource>
+    <description>Get your app into Google Search.</description>
+    <tutorial label="Set up App Indexing for your project"
+              remoteLink="https://developers.google.com/app-indexing"
+              remoteLinkLabel="Web version"
+              key="appIndexing_getStarted">
+      <description><![CDATA[Follow this simple workflow to set up your project with App Indexing.
+        Once you deploy your App, your installed user base can seamlessly re-engage with your app
+        from Google Search activities.]]></description>
+      <step label="Add App Indexing libraries to your build.gradle">
+        <stepElement>
+          <action label="Add dependencies"
+                  actionPerformed="add_dependencies"
+                  actionArgument="firebase.app_indexing"
+                  stateManager="??"
+                  successMessage="Dependencies set up correctly"
+                  editAction=""
+          />
+        </stepElement>
+      </step>
+      <step label="Generate an intent filter for HTTP URLs">
+        <stepElement>
+          <section><![CDATA[In the manifest, right-click inside an <i>&lt;activity&gt;</i> element,
+            and select <b>Generate</b> > <b>URL</b>. This generates an intent filter with template
+            URLs that you can modify for your project. These are marked by TODOs that you replace
+            with URLs from your website.]]></section>
+        </stepElement>
+      </step>
+      <step label="Add logic to handle opening links for your app">
+        <stepElement>
+          <section><![CDATA[For each activity, add logic in the <a href="http://developer.android.com/reference/android/app/Activity.html#onCreate(android.os.Bundle)">
+            onCreate()</a> method to open correct content based on the incoming URL. The following
+            code snippet provides the base logic, with TODO for you to provide matching expressions for the intent.
+            ]]></section>
+        </stepElement>
+        <stepElement>
+          <code><![CDATA[private void onCreate(Bundle savedInstanceState) {
+    // ...
+    Intent intent = getIntent();
+    String action = intent.getAction();
+    String data = intent.getDataString();
+    if (Intent.ACTION_VIEW.equals(action) && data != null) {
+        // TODO: Parse the data URL and show right content for the URL.
+    }
+}]]></code>
+        </stepElement>
+      </step>
+      <step label="Track your app activities by URL with App Indexing API calls">
+        <stepElement>
+          <section><![CDATA[For every activity that you want to index, right-click and select
+            <b>Generate</b> > <b>App Indexing API Code</b>. This generates code templates and
+            provides TODO elements that you can customize.  This allows opening links to your
+            app to be shown in Google Suggest, and Now on Tap. It also improves ranking for
+            both your web and app content.]]></section>
+        </stepElement>
+      </step>
+      <step label="Optional: Exclude specific app content">
+        <stepElement>
+          <section><![CDATA[To exclude specific app content from Google Search, follow the
+              <a href="https://developers.google.com/app-indexing/android/app#noIndex">
+              instructions</a>.]]></section>
+        </stepElement>
+      </step>
+      <step label="Associate your app and website">
+        <stepElement>
+          <section><![CDATA[Follow the instructions to <a href="https://developers.google.com/app-indexing/android/app#declare-a-website-association">
+            declare a website association</a> for your app. You can do this after your deploy your
+            app to the Play store as a verified owner for the app.]]></section>
+        </stepElement>
+      </step>
+    </tutorial>
+    <tutorial label="Test App Indexing"
+              remoteLink="https://developers.google.com/app-indexing"
+              remoteLinkLabel="Web version"
+              key="appIndexing_testAppIndexing">
+      <description><![CDATA[This tutorial let you test whether your app has integrated correctly
+        with App Indexing, so that Google Search can index your app.]]></description>
+      <step label="Confirm that a URL opens the correct activity">
+        <stepElement>
+          <section><![CDATA[Select <b>Run</b> > <b>Edit Configurations</b>. In the dialog under
+            the <b>General</b> tab, select <b>URL</b> for <b>Launch</b> field.]]></section>
+        </stepElement>
+        <stepElement>
+          <section><![CDATA[Type a URL for your app in the <b>URL</b> field and confirm that the
+            correct app content appears. You can also click one of the predefined URL prefixes
+            and modify it to suit your app.]]></section>
+        </stepElement>
+      </step>
+      <step label="View App Indexing API for activities">
+        <stepElement>
+          <section><![CDATA[Launch a URL as above and visit a page that calls the App Indexing API.
+            In <b>logcat</b> tab of <b>Android Monitor</b> window, set the log level as
+            <b>Verbose</b> and select <b>No Filters</b>.]]></section>
+        </stepElement>
+        <stepElement>
+          <section><![CDATA[Search the log for the string <code>appindex</code> and verify that the
+            correct user activity is recorded.]]></section>
+        </stepElement>
+      </step>
+      <step label="Check syntax errors">
+        <stepElement>
+          <section><![CDATA[Run <b>Analyze</b> > <b>Inspect Code</b> to trigger built-in lint
+            checking that displays any warnings or errors.]]></section>
+        </stepElement>
+        <stepElement>
+          <section><![CDATA[Note: Some App Indexing lint checks are off by default.
+            See <a href="http://developer.android.com/tools/help/app-link-indexing.html#lint">
+            app link instructions</a> to configure lint checking for your app.]]>
+          </section>
+        </stepElement>
+      </step>
+    </tutorial>
   </feature>
   <feature name="App Invites" resourceRoot="/firebase_appinvites">
     <resource>service.xml</resource>
