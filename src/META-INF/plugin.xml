@@ -36,6 +36,7 @@
   <extensions defaultExtensionNs="com.android.tools.idea.structure.services">
     <developerServiceCreators implementation="com.google.services.GoogleServiceCreators"/>
     <developerServiceCreators implementation="com.google.services.FirebaseServiceCreators"/>
+    <actionStateManager implementation="com.google.services.firebase.DependencyStateManager"/>
   </extensions>
 
   <extensions defaultExtensionNs="com.google.gct.login">

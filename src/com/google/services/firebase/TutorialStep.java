@@ -15,6 +15,8 @@
  */
 package com.google.services.firebase;
 
+import com.android.tools.idea.structure.services.DeveloperServiceMap;
+import com.android.tools.idea.structure.services.view.UIUtils;
 import com.intellij.ui.BrowserHyperlinkListener;
 import com.intellij.ui.components.JBScrollPane;
 
@@ -47,7 +49,7 @@ public class TutorialStep extends JPanel {
   private final TutorialBundle.Step myStep;
   private final JPanel myContents;
 
-  TutorialStep(TutorialBundle.Step step, int index, ActionListener listener) {
+  TutorialStep(TutorialBundle.Step step, int index, ActionListener listener, DeveloperServiceMap serviceMap) {
     myIndex = index;
     myStep = step;
     myContents = new JPanel();
@@ -90,16 +92,7 @@ public class TutorialStep extends JPanel {
           myContents.add(section);
           break;
         case ACTION:
-          TutorialBundle.Action action = element.getAction();
-          // TODO: Encapsulate ActionButton in a StatefulAction that can display either the text/icon/edit-link OR the button.
-          // TODO: Create an ActionManger that we use to check state + listen to module changes (or accept signals to update from someone
-          // else who's listening) and causes the StatefulAction to update state.
-          // TODO: When the action has been performed, update state/display.
-
-          ActionButton actionButton =
-            new ActionButton(action.getLabel(), action.getActionPerformed(), action.getActionArgument(), listener);
-          actionButton.setOpaque(false);
-          myContents.add(actionButton);
+          myContents.add(new StatefulButton(element.getAction(), listener, serviceMap));
           break;
         case CODE:
           CodePane code = new CodePane();

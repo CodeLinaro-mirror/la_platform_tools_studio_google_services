@@ -58,7 +58,7 @@
           <action label="Add Dependencies"
                   actionPerformed="add_dependencies"
                   actionArgument="firebase.app_invites"
-                  stateManager="??"
+                  stateManager="firebase.dependencies"
                   successMessage="Dependencies set up correctly"
                   editAction=""
           />

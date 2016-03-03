@@ -15,6 +15,8 @@
  */
 package com.google.services.firebase;
 
+import com.android.tools.idea.structure.services.view.UIUtils;
+
 import java.awt.*;
 import java.awt.event.ActionListener;
 

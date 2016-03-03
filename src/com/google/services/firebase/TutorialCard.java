@@ -15,6 +15,8 @@
  */
 package com.google.services.firebase;
 
+import com.android.tools.idea.structure.services.DeveloperServiceMap;
+import com.android.tools.idea.structure.services.view.UIUtils;
 import com.intellij.icons.AllIcons;
 import com.intellij.ui.BrowserHyperlinkListener;
 import com.intellij.ui.Gray;
@@ -39,7 +41,7 @@ import java.io.IOException;
  */
 public class TutorialCard extends CardViewPanel {
 
-  TutorialCard(ActionListener listener, TutorialBundle.Tutorial tutorial) {
+  TutorialCard(ActionListener listener, TutorialBundle.Tutorial tutorial, DeveloperServiceMap serviceMap) {
     super(listener);
 
     // TODO: Migrate this somewhere central.
@@ -89,7 +91,7 @@ public class TutorialCard extends CardViewPanel {
     // Add each of the tutorial steps in order.
     int numericLabel = 1;
     for (TutorialBundle.Step step : tutorial.getSteps()) {
-      TutorialStep stepDisplay = new TutorialStep(step, numericLabel, listener);
+      TutorialStep stepDisplay = new TutorialStep(step, numericLabel, listener, serviceMap);
       contents.add(stepDisplay, c);
       c.gridy++;
       numericLabel++;
