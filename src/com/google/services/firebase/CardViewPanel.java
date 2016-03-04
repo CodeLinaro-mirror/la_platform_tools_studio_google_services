@@ -29,9 +29,9 @@ import java.awt.event.ActionListener;
  */
 public abstract class CardViewPanel extends JPanel {
 
-  private BorderLayout myLayout;
   // Used by child classes for button handling.
   protected ActionListener myListener;
+  private BorderLayout myLayout;
 
   public CardViewPanel(@NotNull ActionListener listener) {
     super(new BorderLayout());

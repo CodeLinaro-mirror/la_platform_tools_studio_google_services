@@ -15,7 +15,7 @@
  */
 package com.google.services.firebase;
 
-import com.android.tools.idea.structure.services.ActionStateManager;
+import com.android.tools.idea.structure.services.AssistActionStateManager;
 import com.android.tools.idea.structure.services.DeveloperService;
 import com.android.tools.idea.structure.services.DeveloperServiceMap;
 import com.android.tools.idea.structure.services.view.StatefulButtonMessage;
@@ -36,10 +36,10 @@ public class StatefulButton extends JPanel {
 
   private ActionButton myButton;
   private StatefulButtonMessage myMessage;
-  private ActionStateManager myStateManager;
+  private AssistActionStateManager myStateManager;
   private DeveloperService myDeveloperService;
 
-  public StatefulButton(TutorialBundle.Action action, ActionListener listener, DeveloperServiceMap serviceMap) {
+  public StatefulButton(@NotNull TutorialBundle.Action action, @NotNull ActionListener listener, @NotNull DeveloperServiceMap serviceMap) {
     super(new BorderLayout());
     setBorder(BorderFactory.createEmptyBorder());
     setOpaque(false);
@@ -55,26 +55,26 @@ public class StatefulButton extends JPanel {
     // Initialize to hidden until state management is completed.
     myButton.setVisible(false);
 
-    for (ActionStateManager stateManager : ActionStateManager.EP_NAME.getExtensions()) {
-      if (stateManager.getId().equals(action.getStateManager())) {
+    for (AssistActionStateManager stateManager : AssistActionStateManager.EP_NAME.getExtensions()) {
+      if (stateManager.getId().equals(action.getKey())) {
         myStateManager = stateManager;
+        break;
       }
     }
-    if (myStateManager == null) {
-      return;
+    if (myStateManager != null) {
+      myStateManager.init(myDeveloperService);
+      myMessage = myStateManager.getStateDisplay(myDeveloperService, action.getSuccessMessage());
+      add(myMessage, BorderLayout.SOUTH);
+      // Initialize to hidden until state management is completed.
+      myMessage.setVisible(false);
     }
-    myStateManager.init(myDeveloperService);
-    myMessage = myStateManager.getStateDisplay(myDeveloperService);
-    add(myMessage, BorderLayout.SOUTH);
-    // Initialize to hidden until state management is completed.
-    myMessage.setVisible(false);
 
     // Initialize the button state. This includes making the proper element visible.
     updateButtonState();
   }
 
   /**
-   * Updates the state of the button display based on the associated {@code ActionStateManager} if present. This should be called whenever
+   * Updates the state of the button display based on the associated {@code AssistActionStateManager} if present. This should be called whenever
    * there may have been a state change.
    *
    * TODO: Determine how to update the state on card view change at minimum.
@@ -103,7 +103,7 @@ public class StatefulButton extends JPanel {
    * inline where used or by subclassing this class.
    */
   public class ActionButton extends JButton {
-    private String myActionPerformed;
+    private String myKey;
     private String myActionArgument;
     private StatefulButton myButtonWrapper;
 
@@ -116,15 +116,15 @@ public class StatefulButton extends JPanel {
                         @NotNull StatefulButton wrapper) {
       super(action.getLabel());
 
-      myActionPerformed = action.getActionPerformed();
+      myKey = action.getKey();
       myActionArgument = action.getActionArgument();
       myButtonWrapper = wrapper;
       addActionListener(listener);
       setOpaque(false);
     }
 
-    public String getActionPerformed() {
-      return myActionPerformed;
+    public String getKey() {
+      return myKey;
     }
 
     public String getActionArgument() {

@@ -43,10 +43,9 @@
         from Google Search activities.]]></description>
       <step label="Add App Indexing libraries to your build.gradle">
         <stepElement>
-          <action label="Add dependencies"
-                  actionPerformed="add_dependencies"
+          <action label="Add Dependencies"
+                  key="firebase.add_dependencies"
                   actionArgument="firebase.app_indexing"
-                  stateManager="??"
                   successMessage="Dependencies set up correctly"
                   editAction=""
           />
@@ -162,8 +161,7 @@
       <step label="Connect your project to Firebase">
         <stepElement>
           <action label="Sign in and Connect to Firebase"
-                  actionPerformed="connect"
-                  stateManager="??"
+                  key="firebase.connect"
                   successMessage="Connected to Firebase project"
                   editAction=""
           />
@@ -172,9 +170,8 @@
       <step label="Add Firebase libraries to build.gradle">
         <stepElement>
           <action label="Add Dependencies"
-                  actionPerformed="add_dependencies"
+                  key="firebase.add_dependencies"
                   actionArgument="firebase.app_invites"
-                  stateManager="firebase.dependencies"
                   successMessage="Dependencies set up correctly"
                   editAction=""
           />

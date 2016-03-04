@@ -37,14 +37,10 @@ import java.util.List;
  *
  * TODO: Either move to a form or clean up instantiation of visual elements.
  * TODO: Refactor everything related to "service" to "feature" or "API" as
- *   service is an artifact of "Developer Services" which we don't need to
- *   inherit in our own code.
+ * service is an artifact of "Developer Services" which we don't need to
+ * inherit in our own code.
  */
 public class FeatureEntryPoint extends JPanel {
-  private static Logger getLog() {
-    return Logger.getInstance(FeatureEntryPoint.class);
-  }
-
   private String myLabel;
   private String myDescription;
   private List<TutorialButton> myTutorials = new ArrayList<TutorialButton>();
@@ -54,14 +50,6 @@ public class FeatureEntryPoint extends JPanel {
   private ActionListener myListener;
   private JLabel myArrow;
   private SummaryHandler mySummaryClickHandler = new SummaryHandler();
-
-  private class SummaryHandler extends MouseAdapter {
-    @Override
-    public void mouseClicked(MouseEvent e) {
-      toggleTutorials();
-    }
-  }
-
   public FeatureEntryPoint(TutorialBundle.Feature feature, ActionListener listener) {
     myLabel = feature.getName();
     myDescription = feature.getDescription();
@@ -168,6 +156,10 @@ public class FeatureEntryPoint extends JPanel {
     add(myTutorialsList, BorderLayout.CENTER);
   }
 
+  private static Logger getLog() {
+    return Logger.getInstance(FeatureEntryPoint.class);
+  }
+
   private void addTutorial(String label, String key) {
     TutorialButton t = new TutorialButton(label, key, myListener);
     myTutorialsList.add(t);
@@ -186,6 +178,13 @@ public class FeatureEntryPoint extends JPanel {
     // expanded state.
     myArrow.setIcon(myExpanded ? AllIcons.Nodes.TreeCollapseNode : AllIcons.Nodes.TreeExpandNode);
     myTutorialsList.setVisible(myExpanded);
+  }
+
+  private class SummaryHandler extends MouseAdapter {
+    @Override
+    public void mouseClicked(MouseEvent e) {
+      toggleTutorials();
+    }
   }
 
 }
