@@ -17,6 +17,8 @@ package com.google.services.firebase;
 
 
 import com.android.tools.idea.structure.services.DeveloperService;
+import com.android.tools.idea.structure.services.DeveloperServiceMap;
+import com.android.tools.idea.structure.services.view.UIUtils;
 import com.intellij.openapi.diagnostic.Logger;
 
 import javax.swing.*;
@@ -27,7 +29,6 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Entry point for the complete set of services and tutorials associated with
@@ -41,9 +42,9 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
   private JPanel myCards;
   private CardLayout myCardLayout;
   private TutorialBundle myTutorialBundle;
-  private Map<String, DeveloperService> myServiceMap;
+  private DeveloperServiceMap myServiceMap;
 
-  public FeaturesPanel(TutorialBundle bundle, Map<String, DeveloperService> serviceMap) {
+  public FeaturesPanel(TutorialBundle bundle, DeveloperServiceMap serviceMap) {
     myTutorialBundle = bundle;
     myServiceMap = serviceMap;
 
@@ -62,7 +63,7 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
     // Add all tutorial cards.
     for (TutorialBundle.Feature feature : myTutorialBundle.getFeatures()) {
       for (TutorialBundle.Tutorial tutorial : feature.getTutorials()) {
-        addCard(new TutorialCard(this, tutorial), tutorial.getKey());
+        addCard(new TutorialCard(this, tutorial, serviceMap), tutorial.getKey());
       }
     }
     add(myCards);
@@ -90,7 +91,7 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
     Object source = e.getSource();
 
     // TODO: Refactor this code to avoid bloat. This should generally be a dispatcher to more specific classes that manage a given action
-    // type.
+    // type. Current thinking is to use extensions so that it's completely generic.
     if (source instanceof NavigationButton) {
       NavigationButton t = (NavigationButton)e.getSource();
       String key = t.getKey();
@@ -99,8 +100,9 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
       }
       myCardLayout.show(myCards, key);
       getLog().debug("Received request to navigate to view with key: " + key);
-    } else if (source instanceof ActionButton){
-      ActionButton a = (ActionButton)e.getSource();
+    }
+    else if (source instanceof StatefulButton.ActionButton) {
+      StatefulButton.ActionButton a = (StatefulButton.ActionButton)e.getSource();
       String actionType = a.getActionPerformed();
       String actionArgument = a.getActionArgument();
       // TODO: enum? const? + document possible values in schema? We don't want to restrict outside of our project...
@@ -113,12 +115,15 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
             return;
           }
           service.install();
+          a.updateState();
           // TODO: We should check service.isInstalled and show an error or warning if false... but currently it returns false even when
           // it works, Possibly a race-condition, requires investigation.
-        } else {
+        }
+        else {
           getLog().error("Unable to find a service to add dependencies for key: " + actionArgument);
         }
-      } else {
+      }
+      else {
         getLog().warn("Unhandled action type: " + actionType);
       }
 

@@ -15,6 +15,7 @@
  */
 package com.google.services.firebase;
 
+import com.android.tools.idea.structure.services.view.UIUtils;
 import com.intellij.ui.BrowserHyperlinkListener;
 import com.intellij.ui.components.JBScrollPane;
 
