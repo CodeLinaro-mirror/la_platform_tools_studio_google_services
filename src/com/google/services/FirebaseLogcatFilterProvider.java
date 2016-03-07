@@ -16,8 +16,8 @@
 package com.google.services;
 
 import com.android.ddmlib.ClientData;
+import com.android.ddmlib.Log;
 import com.android.tools.idea.logcat.AndroidLogcatFilter;
-import com.android.tools.idea.logcat.DefaultAndroidLogcatFilter;
 import com.android.tools.idea.logcat.LogcatFilterProvider;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,12 +27,31 @@ import java.util.regex.Pattern;
 
 public final class FirebaseLogcatFilterProvider implements LogcatFilterProvider {
 
-  private static final AndroidLogcatFilter FILTER =
-    new DefaultAndroidLogcatFilter.Builder("Firebase").setPackagePattern(Pattern.compile("com\\.google\\.firebase\\..*")).build();
+  private static final AndroidLogcatFilter FILTER = new FirebaseLogcatFilter();
 
   @NotNull
   @Override
   public AndroidLogcatFilter getFilter(@Nullable ClientData client) {
     return FILTER;
+  }
+
+  private static class FirebaseLogcatFilter implements AndroidLogcatFilter {
+    private static final Pattern myFirebasePackagePattern = Pattern.compile("com\\.google\\.firebase\\..*");
+    private static final Pattern myAppIndexingTagPattern = Pattern.compile("AppIndexApi");
+
+    @NotNull
+    @Override
+    public String getName() {
+      return "Firebase";
+    }
+
+    @Override
+    public boolean isApplicable(@NotNull String message,
+                                @NotNull String tag,
+                                @NotNull String pkg,
+                                int pid,
+                                @NotNull Log.LogLevel logLevel) {
+      return myAppIndexingTagPattern.matcher(tag).find() || myFirebasePackagePattern.matcher(pkg).find();
+    }
   }
 }
