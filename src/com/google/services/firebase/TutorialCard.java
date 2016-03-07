@@ -130,9 +130,9 @@ public class TutorialCard extends CardViewPanel {
 
   /**
    * A fixed header component to be displayed above tutorial cards. This control serves as:
-   *   rudimentary breadcrumbs
-   *   a title for the card
-   *   navigation back to the root view
+   * 1. rudimentary breadcrumbs
+   * 2. a title for the card
+   * 3. navigation back to the root view
    *
    * TODO: Consider stealing more from NavBarPanel.
    */

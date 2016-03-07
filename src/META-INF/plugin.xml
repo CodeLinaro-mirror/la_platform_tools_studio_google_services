@@ -37,6 +37,7 @@
     <developerServiceCreators implementation="com.google.services.GoogleServiceCreators"/>
     <developerServiceCreators implementation="com.google.services.FirebaseServiceCreators"/>
     <actionStateManager implementation="com.google.services.firebase.DependencyStateManager"/>
+    <actionHandler implementation="com.google.services.firebase.AddDependencyAction"/>
   </extensions>
 
   <extensions defaultExtensionNs="com.google.gct.login">

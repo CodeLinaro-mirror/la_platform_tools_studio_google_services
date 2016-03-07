@@ -15,7 +15,7 @@
  */
 package com.google.services.firebase;
 
-import com.android.tools.idea.structure.services.ActionStateManager;
+import com.android.tools.idea.structure.services.AssistActionStateManager;
 import com.android.tools.idea.structure.services.DeveloperService;
 import com.android.tools.idea.structure.services.view.StatefulButtonMessage;
 import org.jetbrains.annotations.NotNull;
@@ -25,12 +25,12 @@ import org.jetbrains.annotations.Nullable;
  * State management for dependencies being added to the current module. Currently only supports dependencies being present or not. There are
  * no supported error conditions.
  */
-public class DependencyStateManager implements ActionStateManager {
+public class DependencyStateManager implements AssistActionStateManager {
 
   @NotNull
   @Override
   public String getId() {
-    return "firebase.dependencies";
+    return AddDependencyAction.ACTION_KEY;
   }
 
   @Override
@@ -45,10 +45,9 @@ public class DependencyStateManager implements ActionStateManager {
 
   @Nullable
   @Override
-  public StatefulButtonMessage getStateDisplay(@NotNull DeveloperService service) {
-    // TODO: Fix the message to be the correct dependency name and format.
-    // TODO: Get the message from the xml? As this class is coupled to dependency management, it _may_ not be necessary.
+  public StatefulButtonMessage getStateDisplay(@NotNull DeveloperService service, @Nullable String successMessage) {
+    // TODO: Fix the message to be the correct dependency name and format. Requires argument substitution.
     // TODO: Add the edit action when implemented. Note that we may need more configuration than just a string though.
-    return new StatefulButtonMessage("Dependencies successfully added", StatefulButtonMessage.ActionState.SUCCESS, null);
+    return new StatefulButtonMessage(successMessage, StatefulButtonMessage.ActionState.SUCCESS, null);
   }
 }

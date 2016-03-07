@@ -16,6 +16,7 @@
 package com.google.services.firebase;
 
 
+import com.android.tools.idea.structure.services.AssistActionHandler;
 import com.android.tools.idea.structure.services.DeveloperService;
 import com.android.tools.idea.structure.services.DeveloperServiceMap;
 import com.android.tools.idea.structure.services.view.UIUtils;
@@ -103,35 +104,31 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
     }
     else if (source instanceof StatefulButton.ActionButton) {
       StatefulButton.ActionButton a = (StatefulButton.ActionButton)e.getSource();
-      String actionType = a.getActionPerformed();
+      String actionId = a.getKey();
       String actionArgument = a.getActionArgument();
-      // TODO: enum? const? + document possible values in schema? We don't want to restrict outside of our project...
-      if (actionType.equals("add_dependencies")) {
-        DeveloperService service = myServiceMap.get(actionArgument);
-        if (service != null) {
-          DependencyDialog dependencyDialog = new DependencyDialog(this, service.getMetadata());
-          dependencyDialog.pack();
-          if (!dependencyDialog.showAndGet()) {
-            return;
-          }
-          service.install();
-          a.updateState();
-          // TODO: We should check service.isInstalled and show an error or warning if false... but currently it returns false even when
-          // it works, Possibly a race-condition, requires investigation.
-        }
-        else {
-          getLog().error("Unable to find a service to add dependencies for key: " + actionArgument);
+
+      AssistActionHandler handler = null;
+      for (AssistActionHandler actionHandler : AssistActionHandler.EP_NAME.getExtensions()) {
+        if (actionHandler.getId().equals(actionId)) {
+          handler = actionHandler;
+          break;
         }
       }
-      else {
-        getLog().warn("Unhandled action type: " + actionType);
+      if (handler == null) {
+        throw new IllegalArgumentException("Unhandled action, no handler found for key \"" + actionId + "\".");
       }
 
+      DeveloperService service = myServiceMap.get(actionArgument);
+      if (service == null) {
+        throw new RuntimeException("Unable to find a service to to complete the requested action: " + actionArgument);
+      }
+
+      handler.handleAction(a.getActionArgument(), service);
+      a.updateState();
     }
     else {
       throw new RuntimeException("Unhandled action, \"" + e.getActionCommand() + "\".");
     }
   }
-
 
 }

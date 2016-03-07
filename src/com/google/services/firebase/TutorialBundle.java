@@ -124,6 +124,15 @@ public class TutorialBundle {
   }
 
   /**
+   * Supported types of a {@code StepElement}.
+   */
+  public enum StepElementType {
+    ACTION,   // An action button including behavior binding.
+    SECTION,  // Textual section, may contain markup.
+    CODE      // Code sample.
+  }
+
+  /**
    * Individual feature configuration declaration that represents a single
    * feature that will be created within a {@code TutorialBundle}.
    */
@@ -358,11 +367,9 @@ public class TutorialBundle {
   public static final class Action {
     @XmlAttribute(name = "label") private String myLabel;
 
-    @XmlAttribute(name = "actionPerformed") private String myActionPerformed;
+    @XmlAttribute(name = "key") private String myKey;
 
     @XmlAttribute(name = "actionArgument") private String myActionArgument;
-
-    @XmlAttribute(name = "stateManager") private String myStateManager;
 
     @XmlAttribute(name = "successMessage") private String mySuccessMessage;
 
@@ -372,16 +379,12 @@ public class TutorialBundle {
       return myLabel;
     }
 
-    public String getActionPerformed() {
-      return myActionPerformed;
+    public String getKey() {
+      return myKey;
     }
 
     public String getActionArgument() {
       return myActionArgument;
-    }
-
-    public String getStateManager() {
-      return myStateManager;
     }
 
     public String getSuccessMessage() {
@@ -396,21 +399,11 @@ public class TutorialBundle {
     public String toString() {
       return "Action{" +
              "myLabel='" + myLabel + "'" +
-             ", myActionPerformed='" + myActionPerformed + "'" +
+             ", myKey='" + myKey + "'" +
              ", myActionArgument='" + myActionArgument + "'" +
-             ", myStateManager='" + myStateManager + "'" +
              ", mySuccessMessage='" + mySuccessMessage + "'" +
              ", myEditAction='" + myEditAction + "'" +
              '}';
     }
-  }
-
-  /**
-   * Supported types of a {@code StepElement}.
-   */
-  public enum StepElementType {
-    ACTION,   // An action button including behavior binding.
-    SECTION,  // Textual section, may contain markup.
-    CODE      // Code sample.
   }
 }

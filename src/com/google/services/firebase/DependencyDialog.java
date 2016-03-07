@@ -17,6 +17,7 @@ package com.google.services.firebase;
 
 import com.android.tools.idea.structure.services.DeveloperServiceMetadata;
 import com.android.utils.HtmlBuilder;
+import com.intellij.openapi.project.Project;
 import com.intellij.openapi.ui.DialogWrapper;
 import com.intellij.ui.components.JBLabel;
 import org.jetbrains.annotations.NotNull;
@@ -32,8 +33,8 @@ public class DependencyDialog extends DialogWrapper {
 
   private ProjectChangesPanel myContentPanel;
 
-  DependencyDialog(@NotNull JPanel parent, @NotNull DeveloperServiceMetadata metadata) {
-    super(parent, false);
+  DependencyDialog(@NotNull Project project, @NotNull DeveloperServiceMetadata metadata) {
+    super(project, false);
     myContentPanel = new ProjectChangesPanel(metadata);
     init();
     setTitle("Add " + metadata.getName());
