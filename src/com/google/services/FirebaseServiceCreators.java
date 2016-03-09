@@ -21,6 +21,7 @@ import com.google.services.firebase.FeaturesPanel;
 import com.google.services.firebase.TutorialBundle;
 import com.intellij.openapi.diagnostic.Logger;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.xml.bind.JAXBException;
 import java.awt.*;
@@ -44,10 +45,14 @@ public class FirebaseServiceCreators extends FileServiceCreators {
   @NotNull
   @Override
   public Component getPanel(@NotNull DeveloperServiceMap serviceMap) {
-
-    return new FeaturesPanel(getBundle(), serviceMap);
+    final TutorialBundle bundle = getBundle();
+    if (bundle == null) {
+      throw new IllegalStateException("Unable to acquire TutorialBundle");
+    }
+    return new FeaturesPanel(bundle, serviceMap);
   }
 
+  @Nullable
   private TutorialBundle getBundle() {
     TutorialBundle bundle = null;
     URL resource = getClass().getResource(TUTORIAL_CONFIG_FILENAME);

@@ -40,7 +40,7 @@ public class TutorialChooser extends CardViewPanel {
    */
   public static final String NAVIGATION_KEY = "chooser";
 
-  public TutorialChooser(ActionListener listener, TutorialBundle bundle) {
+  public TutorialChooser(ActionListener listener, @NotNull TutorialBundle bundle) {
     super(listener);
     // TODO: Migrate this somewhere central.
     String font = getFont().getFamily();

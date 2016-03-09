@@ -21,6 +21,7 @@ import com.android.tools.idea.structure.services.DeveloperService;
 import com.android.tools.idea.structure.services.DeveloperServiceMap;
 import com.android.tools.idea.structure.services.view.UIUtils;
 import com.intellij.openapi.diagnostic.Logger;
+import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.awt.*;
@@ -42,10 +43,11 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
   private final List<String> myCardKeys = new ArrayList<String>();
   private JPanel myCards;
   private CardLayout myCardLayout;
-  private TutorialBundle myTutorialBundle;
+  @SuppressWarnings("FieldCanBeLocal")
+  private @NotNull TutorialBundle myTutorialBundle;
   private DeveloperServiceMap myServiceMap;
 
-  public FeaturesPanel(TutorialBundle bundle, DeveloperServiceMap serviceMap) {
+  public FeaturesPanel(@NotNull TutorialBundle bundle, DeveloperServiceMap serviceMap) {
     myTutorialBundle = bundle;
     myServiceMap = serviceMap;
 
