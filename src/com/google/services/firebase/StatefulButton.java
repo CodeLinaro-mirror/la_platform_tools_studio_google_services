@@ -19,6 +19,7 @@ import com.android.tools.idea.structure.services.AssistActionStateManager;
 import com.android.tools.idea.structure.services.DeveloperService;
 import com.android.tools.idea.structure.services.DeveloperServiceMap;
 import com.android.tools.idea.structure.services.view.StatefulButtonMessage;
+import com.android.tools.idea.structure.services.datamodel.ActionData;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
@@ -39,7 +40,7 @@ public class StatefulButton extends JPanel {
   private AssistActionStateManager myStateManager;
   private DeveloperService myDeveloperService;
 
-  public StatefulButton(@NotNull TutorialBundle.Action action, @NotNull ActionListener listener, @NotNull DeveloperServiceMap serviceMap) {
+  public StatefulButton(@NotNull ActionData action, @NotNull ActionListener listener, @NotNull DeveloperServiceMap serviceMap) {
     super(new BorderLayout());
     setBorder(BorderFactory.createEmptyBorder());
     setOpaque(false);
@@ -111,7 +112,7 @@ public class StatefulButton extends JPanel {
      * @param action   POJO containing the action configuration.
      * @param listener The common listener used across all action buttons.
      */
-    public ActionButton(@NotNull TutorialBundle.Action action,
+    public ActionButton(@NotNull ActionData action,
                         @NotNull ActionListener listener,
                         @NotNull StatefulButton wrapper) {
       super(action.getLabel());

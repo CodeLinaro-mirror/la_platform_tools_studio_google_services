@@ -17,6 +17,13 @@ package com.google.services.firebase;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
+import com.android.tools.idea.structure.services.datamodel.ActionData;
+import com.android.tools.idea.structure.services.datamodel.FeatureData;
+import com.android.tools.idea.structure.services.datamodel.StepData;
+import com.android.tools.idea.structure.services.datamodel.StepElementData;
+import com.android.tools.idea.structure.services.datamodel.StepElementType;
+import com.android.tools.idea.structure.services.datamodel.TutorialBundleData;
+import com.android.tools.idea.structure.services.datamodel.TutorialData;
 import org.jetbrains.annotations.NotNull;
 
 import javax.xml.bind.*;
@@ -38,7 +45,7 @@ import java.util.List;
  * higher level prior to render.
  */
 @XmlRootElement(name = "tutorialBundle")
-public class TutorialBundle {
+public class TutorialBundle implements TutorialBundleData {
   private static final int VERSION = 1;
 
   // @formatter:off
@@ -87,30 +94,37 @@ public class TutorialBundle {
     return (TutorialBundle)unmarshaller.unmarshal(xmlReader);
   }
 
+  @Override
   public String getName() {
     return myName;
   }
 
+  @Override
   public String getId() {
     return myId;
   }
 
+  @Override
   public String getContentRoot() {
     return myContentRoot;
   }
 
+  @Override
   public List<Feature> getFeatures() {
     return ImmutableList.copyOf(myFeatures);
   }
 
+  @Override
   public Integer getMinPluginVersion() {
     return myMinPluginVersion;
   }
 
+  @Override
   public String getWelcome() {
     return myWelcome;
   }
 
+  @Override
   public String getLearnMoreLink() {
     return myLearnMoreLink;
   }
@@ -124,20 +138,11 @@ public class TutorialBundle {
   }
 
   /**
-   * Supported types of a {@code StepElement}.
-   */
-  public enum StepElementType {
-    ACTION,   // An action button including behavior binding.
-    SECTION,  // Textual section, may contain markup.
-    CODE      // Code sample.
-  }
-
-  /**
    * Individual feature configuration declaration that represents a single
    * feature that will be created within a {@code TutorialBundle}.
    */
   @SuppressWarnings({"NullableProblems"})
-  public static final class Feature {
+  public static final class Feature implements FeatureData {
 
     // @formatter:off
     // TODO: Make this be an internal only designation and get the display
@@ -167,23 +172,28 @@ public class TutorialBundle {
     private List<Tutorial> myTutorials = Lists.newArrayList();
     // @formatter:on
 
+    @Override
     public List<String> getResources() {
       return ImmutableList.copyOf(myResources);
     }
 
+    @Override
     public String getResourceRoot() {
       return myResourceRoot;
     }
 
+    @Override
     @NotNull
     public String getName() {
       return myName;
     }
 
+    @Override
     public String getDescription() {
       return myDescription;
     }
 
+    @Override
     public List<Tutorial> getTutorials() {
       return ImmutableList.copyOf(myTutorials);
     }
@@ -198,12 +208,7 @@ public class TutorialBundle {
     }
   }
 
-  /**
-   * A tutorial consists of a relatively small number of instructions to
-   * achieve a targeted task. It is treated as a single view hanging off of a
-   * parent feature.
-   */
-  public static final class Tutorial {
+  public static final class Tutorial implements TutorialData {
     // @formatter:off
     // NOTE: Intended both as a title of the tutorial view as well as the label
     // to navigate to the view.
@@ -230,26 +235,32 @@ public class TutorialBundle {
     private List<Step> mySteps = Lists.newArrayList();
     // @formatter:on
 
+    @Override
     public String getLabel() {
       return myLabel;
     }
 
+    @Override
     public String getDescription() {
       return myDescription;
     }
 
+    @Override
     public String getRemoteLink() {
       return myRemoteLink;
     }
 
+    @Override
     public String getRemoteLinkLabel() {
       return myRemoteLinkLabel;
     }
 
+    @Override
     public String getKey() {
       return myKey;
     }
 
+    @Override
     public List<Step> getSteps() {
       return ImmutableList.copyOf(mySteps);
     }
@@ -264,11 +275,7 @@ public class TutorialBundle {
     }
   }
 
-  /**
-   * A single step in a tutorial. All tutorials are made of one or more steps
-   * which may contain one or more of a variety of presentation objects.
-   */
-  public static final class Step {
+  public static final class Step implements StepData {
     // @formatter:off
     @XmlElements({
       @XmlElement(name = "stepElement", type = StepElement.class)
@@ -279,10 +286,12 @@ public class TutorialBundle {
     private String myLabel;
     // @formatter:on
 
+    @Override
     public List<StepElement> getStepElements() {
       return ImmutableList.copyOf(myStepElements);
     }
 
+    @Override
     public String getLabel() {
       return myLabel;
     }
@@ -304,7 +313,7 @@ public class TutorialBundle {
    * TODO: Determine if there's a way to enforce one and only one child
    * element.
    */
-  public static final class StepElement {
+  public static final class StepElement implements StepElementData {
     private StepElementType myType;
 
     // @formatter:off
@@ -318,6 +327,7 @@ public class TutorialBundle {
     private Action myAction;
     // @formatter:on
 
+    @Override
     public StepElementType getType() {
       if (myType != null) {
         return myType;
@@ -339,14 +349,17 @@ public class TutorialBundle {
       return myType;
     }
 
+    @Override
     public String getCode() {
       return myCode;
     }
 
+    @Override
     public String getSection() {
       return mySection;
     }
 
+    @Override
     public Action getAction() {
       return myAction;
     }
@@ -359,12 +372,8 @@ public class TutorialBundle {
     }
   }
 
-  /**
-   * An action represents a single button and its behaviors.
-   *
-   * TODO: Verify necessary properties to support wiring.
-   */
-  public static final class Action {
+  // TODO: Verify necessary properties to support wiring.
+  public static final class Action implements ActionData {
     @XmlAttribute(name = "label") private String myLabel;
 
     @XmlAttribute(name = "key") private String myKey;
@@ -375,22 +384,27 @@ public class TutorialBundle {
 
     @XmlAttribute(name = "editAction") private String myEditAction;
 
+    @Override
     public String getLabel() {
       return myLabel;
     }
 
+    @Override
     public String getKey() {
       return myKey;
     }
 
+    @Override
     public String getActionArgument() {
       return myActionArgument;
     }
 
+    @Override
     public String getSuccessMessage() {
       return mySuccessMessage;
     }
 
+    @Override
     public String getEditAction() {
       return myEditAction;
     }

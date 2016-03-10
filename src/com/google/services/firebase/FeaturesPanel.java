@@ -19,6 +19,9 @@ package com.google.services.firebase;
 import com.android.tools.idea.structure.services.AssistActionHandler;
 import com.android.tools.idea.structure.services.DeveloperService;
 import com.android.tools.idea.structure.services.DeveloperServiceMap;
+import com.android.tools.idea.structure.services.datamodel.FeatureData;
+import com.android.tools.idea.structure.services.datamodel.TutorialBundleData;
+import com.android.tools.idea.structure.services.datamodel.TutorialData;
 import com.android.tools.idea.structure.services.view.UIUtils;
 import com.intellij.openapi.diagnostic.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -43,11 +46,14 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
   private final List<String> myCardKeys = new ArrayList<String>();
   private JPanel myCards;
   private CardLayout myCardLayout;
+
   @SuppressWarnings("FieldCanBeLocal")
-  private @NotNull TutorialBundle myTutorialBundle;
+  @NotNull
+  private TutorialBundleData myTutorialBundle;
+
   private DeveloperServiceMap myServiceMap;
 
-  public FeaturesPanel(@NotNull TutorialBundle bundle, DeveloperServiceMap serviceMap) {
+  public FeaturesPanel(@NotNull TutorialBundleData bundle, DeveloperServiceMap serviceMap) {
     myTutorialBundle = bundle;
     myServiceMap = serviceMap;
 
@@ -64,8 +70,8 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
     addCard(new TutorialChooser(this, myTutorialBundle), "chooser");
 
     // Add all tutorial cards.
-    for (TutorialBundle.Feature feature : myTutorialBundle.getFeatures()) {
-      for (TutorialBundle.Tutorial tutorial : feature.getTutorials()) {
+    for (FeatureData feature : myTutorialBundle.getFeatures()) {
+      for (TutorialData tutorial : feature.getTutorials()) {
         addCard(new TutorialCard(this, tutorial, serviceMap), tutorial.getKey());
       }
     }

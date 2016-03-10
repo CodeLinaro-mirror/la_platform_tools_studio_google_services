@@ -16,6 +16,8 @@
 package com.google.services.firebase;
 
 import com.android.tools.idea.structure.services.view.UIUtils;
+import com.android.tools.idea.structure.services.datamodel.FeatureData;
+import com.android.tools.idea.structure.services.datamodel.TutorialBundleData;
 import com.intellij.ui.BrowserHyperlinkListener;
 import com.intellij.ui.components.JBScrollPane;
 import org.jetbrains.annotations.NotNull;
@@ -41,7 +43,7 @@ public class TutorialChooser extends CardViewPanel {
    */
   public static final String NAVIGATION_KEY = "chooser";
 
-  public TutorialChooser(ActionListener listener, @NotNull TutorialBundle bundle) {
+  public TutorialChooser(ActionListener listener, @NotNull TutorialBundleData bundle) {
     super(listener);
     // TODO: Migrate this somewhere central.
     String font = getFont().getFamily();
@@ -85,7 +87,7 @@ public class TutorialChooser extends CardViewPanel {
     c.fill = GridBagConstraints.HORIZONTAL;
     c.anchor = GridBagConstraints.NORTHWEST;
 
-    for (TutorialBundle.Feature feature : bundle.getFeatures()) {
+    for (FeatureData feature : bundle.getFeatures()) {
       FeatureEntryPoint entryPoint = createFeatureEntryPoint(feature);
       services.add(entryPoint, c);
       // Increment constraints for next service.
@@ -123,7 +125,7 @@ public class TutorialChooser extends CardViewPanel {
    * @param service The service to summarize.
    * @return The component to render.
    */
-  private FeatureEntryPoint createFeatureEntryPoint(TutorialBundle.Feature feature) {
+  private FeatureEntryPoint createFeatureEntryPoint(FeatureData feature) {
     return new FeatureEntryPoint(feature, myListener);
   }
 

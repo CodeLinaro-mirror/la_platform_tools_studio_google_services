@@ -15,6 +15,8 @@
  */
 package com.google.services.firebase;
 
+import com.android.tools.idea.structure.services.datamodel.FeatureData;
+import com.android.tools.idea.structure.services.datamodel.TutorialData;
 import com.intellij.icons.AllIcons;
 import com.intellij.openapi.diagnostic.Logger;
 import com.intellij.ui.components.JBLabel;
@@ -50,7 +52,7 @@ public class FeatureEntryPoint extends JPanel {
   private ActionListener myListener;
   private JLabel myArrow;
   private SummaryHandler mySummaryClickHandler = new SummaryHandler();
-  public FeatureEntryPoint(TutorialBundle.Feature feature, ActionListener listener) {
+  public FeatureEntryPoint(FeatureData feature, ActionListener listener) {
     myLabel = feature.getName();
     myDescription = feature.getDescription();
     myListener = listener;
@@ -150,7 +152,7 @@ public class FeatureEntryPoint extends JPanel {
     myTutorialsList.setLayout(new BoxLayout(myTutorialsList, BoxLayout.Y_AXIS));
     myTutorialsList.setBorder(BorderFactory.createEmptyBorder(5, 50, 5, 5));
     myTutorialsList.setVisible(false);
-    for (TutorialBundle.Tutorial tutorial : feature.getTutorials()) {
+    for (TutorialData tutorial : feature.getTutorials()) {
       addTutorial(tutorial.getLabel(), tutorial.getKey());
     }
     add(myTutorialsList, BorderLayout.CENTER);

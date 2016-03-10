@@ -17,6 +17,8 @@ package com.google.services.firebase;
 
 import com.android.tools.idea.structure.services.DeveloperServiceMap;
 import com.android.tools.idea.structure.services.view.UIUtils;
+import com.android.tools.idea.structure.services.datamodel.StepData;
+import com.android.tools.idea.structure.services.datamodel.StepElementData;
 import com.intellij.ui.BrowserHyperlinkListener;
 import com.intellij.ui.components.JBScrollPane;
 
@@ -46,10 +48,10 @@ public class TutorialStep extends JPanel {
   private static final Logger logger = Logger.getLogger(TutorialStep.class.getName());
 
   private final int myIndex;
-  private final TutorialBundle.Step myStep;
+  private final StepData myStep;
   private final JPanel myContents;
 
-  TutorialStep(TutorialBundle.Step step, int index, ActionListener listener, DeveloperServiceMap serviceMap) {
+  TutorialStep(StepData step, int index, ActionListener listener, DeveloperServiceMap serviceMap) {
     myIndex = index;
     myStep = step;
     myContents = new JPanel();
@@ -61,8 +63,8 @@ public class TutorialStep extends JPanel {
     initLabel();
     initStepContentsContainer();
 
-    for (TutorialBundle.StepElement element : step.getStepElements()) {
-      // element is a wrapping node to preserve order in a heterogenous list,
+    for (StepElementData element : step.getStepElements()) {
+      // element is a wrapping node to preserve order in a heterogeneous list,
       // hence switching over type.
       switch (element.getType()) {
         case SECTION:
