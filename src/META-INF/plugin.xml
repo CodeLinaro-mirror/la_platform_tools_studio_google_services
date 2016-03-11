@@ -57,12 +57,11 @@
   </project-components>
 
   <actions>
-    <action id="DeveloperServices.Firebase" class="com.android.tools.idea.devservices.OpenDeveloperServicesSidePanelAction"
-            text="Firebase" description="Add Firebase to your app">
-      <add-to-group group-id="AndroidToolsGroup"/>
-    </action>
-    <action id="DeveloperServices.Google" class="com.android.tools.idea.devservices.OpenDeveloperServicesSidePanelAction"
-            text="Google" description="Add Google Developer Services to your app">
+    <action
+        id="DeveloperServices.Firebase"
+        class="com.google.services.firebase.FirebaseOpenSidePanel"
+        text="Firebase"
+        description="Add Firebase to your app">
       <add-to-group group-id="AndroidToolsGroup"/>
     </action>
   </actions>
