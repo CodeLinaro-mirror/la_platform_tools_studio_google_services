@@ -127,10 +127,12 @@ public class FeaturesPanel extends JPanel implements ItemListener, ActionListene
       }
 
       DeveloperService service = myServiceMap.get(actionArgument);
+      // TODO(b/27727855): actionArgument shouldn't be required, but it is because of this RuntimeException.
       if (service == null) {
         throw new RuntimeException("Unable to find a service to to complete the requested action: " + actionArgument);
       }
 
+      // TODO(b/27727855): The solution to not requiring the actionArgument needs to still pass the service object with a module & project.
       handler.handleAction(a.getActionArgument(), service);
       a.updateState();
     }
