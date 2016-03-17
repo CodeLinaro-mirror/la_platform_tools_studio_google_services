@@ -16,10 +16,9 @@
 package com.google.services.firebase;
 
 import com.android.tools.idea.structure.services.DeveloperServiceMetadata;
-import com.android.utils.HtmlBuilder;
+import com.android.tools.idea.structure.services.view.UIUtils;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.ui.DialogWrapper;
-import com.intellij.ui.components.JBLabel;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,6 +27,8 @@ import java.awt.*;
 
 /**
  * Dialog and confirmation flow for the addition of dependencies.
+ *
+ * TODO: Add a checkbox about removing the confirmation step in the future (requires storing a local flag)
  */
 public class DependencyDialog extends DialogWrapper {
 
@@ -38,6 +39,8 @@ public class DependencyDialog extends DialogWrapper {
     myContentPanel = new ProjectChangesPanel(metadata);
     init();
     setTitle("Add " + metadata.getName());
+    Action okAction = getOKAction();
+    okAction.putValue(Action.NAME, "Accept Changes");
   }
 
   @Nullable
@@ -47,44 +50,43 @@ public class DependencyDialog extends DialogWrapper {
   }
 
   public static class ProjectChangesPanel extends JPanel {
-    private JPanel myRootPanel;
-    private JEditorPane myDetailsPane;
-    private JBLabel mySummaryLabel;
 
     public ProjectChangesPanel(@NotNull DeveloperServiceMetadata metadata) {
       super(new BorderLayout());
       final String serviceName = metadata.getName();
 
-      mySummaryLabel.setText("Adding " + serviceName + " will make the following changes to your project.");
+      JLabel summary = new JLabel();
+      summary.setOpaque(false);
+      summary.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
+      summary.setText("Adding " + serviceName + " will make the following changes to your project.");
+      add(summary, BorderLayout.NORTH);
 
-      // TODO: Break out dialog contents to separate builder
-      // Changes to build.gradle
-      HtmlBuilder builder = new HtmlBuilder();
-      builder.openHtmlBody();
-      builder.addBold("build.gradle");
-      builder.add(" will include these new dependencies:");
-      builder.newline();
-
-      builder.beginDiv("font-family:monospace;");  // Begin font-family:monospace;
+      StringBuilder detailsBuilder = new StringBuilder();
+      // TODO: Make the project level dependencies and the plugin name pull from metatadata.
+      detailsBuilder.append("<html><head><style>.dependency { color: green; font-weight: bold; font-family: monospace; }\n")
+        .append("body {padding: 10px}</style></head>")
+        .append("<body><pre><b>build.gradle (project-level)</b>\n\n")
+        .append("    Add Firebase Gradle buildscript dependency\n")
+        .append("        classpath <font class=\"dependency\">'com.google.firebase:firebase-gradle-plugin:2.0.0'</font>\n")
+        .append("</pre><div style=\"height: 1px; font-size: 0; background: #cccccc;\"></div><pre>")
+        .append("\n\n<b>app/build.gradle</b>\n\n")
+        .append("    Add Firebase plugin for Gradle\n")
+        .append("        apply plugin: <font class=\"dependency\">'com.google.firebase'</font>\n\n")
+        .append("    <b>build.gradle</b> will include these new dependencies:\n");
       for (String dependency : metadata.getDependencies()) {
-        builder.add("compile ");
-        builder.beginSpan("color:green;font-weight:bold;");
-        builder.add(dependency);
-        builder.endSpan();
-        builder.endDiv();  // End color:green;font-weight:bold;display:inline;
+        detailsBuilder.append("        compile <font class=\"dependency\">'" + dependency + "'</font>");
       }
-      builder.endDiv();  // End font-family:monospace;
-      builder.addHtml("<hr>");  // Horizontal line between sections.
+      detailsBuilder.append("</pre></body></html>");
 
-      // Configuration file.
-      builder.addBold("firebase-project.json");
-      builder.add(" will be added to the project root directory");
-      builder.addHtml("<hr>");  // Horizontal line between sections.
-      builder.closeHtmlBody();
-
-      //System.out.println(builder.getHtml());
-      myDetailsPane.setText(builder.getHtml());
-      add(myRootPanel);
+      JTextPane details = new JTextPane();
+      details.setBackground(UIUtils.getBackgroundColor());
+      details.setMargin(new Insets(10, 10, 10, 10));
+      details.setEditable(false);
+      details.setBorder(BorderFactory.createMatteBorder(1, 1, 1, 1, UIUtils.getSeparatorColor()));
+      details.setContentType("text/html");
+      details.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, true);
+      details.setText(detailsBuilder.toString());
+      add(details, BorderLayout.CENTER);
     }
   }
 }

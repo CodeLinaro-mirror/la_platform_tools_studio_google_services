@@ -45,8 +45,13 @@ public class AddDependencyAction implements AssistActionHandler {
     if (!dependencyDialog.showAndGet()) {
       return;
     }
+    // TODO: Add the apply plugin note (can be static for now as it will be the same for all)
+    // TODO: Determine how we're going to add the core dependency (may already be done even if part of the dependencies are missing)
+    // TODO: Add the project level dependency info (can be static since won't change, but we want to know if done...)
     service.install();
     if (!service.isInstalled()) {
+      // TODO: Use notification bubbles.
+      // TODO: Error will allow users to file bug reports, appropriate given that this represents a system error?
       getLog().error("Attempted to add dependencies and no errors occurred but dependencies were not found.");
     }
   }
