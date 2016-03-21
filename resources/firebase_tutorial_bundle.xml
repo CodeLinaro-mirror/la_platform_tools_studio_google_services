@@ -160,9 +160,11 @@
         tutorials -->
       <step label="Connect your project to Firebase">
         <stepElement>
+          <!-- TODO(b/27727855): Remove actionArgument attribute once no longer required by code handling the action. -->
           <action label="Sign in and Connect to Firebase"
                   key="firebase.connect"
                   successMessage="Connected to Firebase project"
+                  actionArgument="firebase"
                   editAction=""
           />
         </stepElement>
