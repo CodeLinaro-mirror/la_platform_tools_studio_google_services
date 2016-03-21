@@ -32,6 +32,7 @@
 
   <depends>org.jetbrains.android</depends>
   <depends>com.google.gct.login</depends>
+  <depends>com.google.services.firebase</depends>
 
   <extensions defaultExtensionNs="com.android.tools.idea.structure.services">
     <developerServiceCreators implementation="com.google.services.GoogleServiceCreators"/>
