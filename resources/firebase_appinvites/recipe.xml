@@ -16,4 +16,7 @@
   -->
 <recipe>
   <dependency mavenUrl="com.google.android.gms:firebase-appinvites:8.5.1"/>
+  <append from="append.gradle" to="build.gradle" />
+  <!-- Look into a variable that provides the project location -->
+  <merge from="project.gradle" to="../build.gradle" />
 </recipe>
