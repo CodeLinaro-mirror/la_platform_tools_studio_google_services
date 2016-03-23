@@ -1,5 +1,5 @@
 buildscript {
   dependencies {
-    classpath 'com.google.firebase:firebase-gradle-plugin:2.0.0'
+    classpath 'com.google.gms:google-services:1.5.1-beta3'
   }
 }

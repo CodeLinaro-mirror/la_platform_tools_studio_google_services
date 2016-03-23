@@ -15,7 +15,7 @@
   ~ limitations under the License.
   -->
 <recipe>
-  <dependency mavenUrl="com.google.android.gms:play-services-appindexing:8.4.0"/>
+  <dependency mavenUrl="com.google.android.gms:play-services-appindexing:8.5.5"/>
   <append from="append.gradle" to="build.gradle" />
   <!-- Look into a variable that provides the project location -->
   <merge from="project.gradle" to="../build.gradle" />

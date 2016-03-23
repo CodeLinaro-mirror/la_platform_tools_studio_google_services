@@ -1,1 +1,1 @@
-apply plugin: 'com.google.firebase'
+apply plugin: 'com.google.gms.google-services'

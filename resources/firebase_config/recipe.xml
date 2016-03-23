@@ -15,5 +15,5 @@
   ~ limitations under the License.
   -->
 <recipe>
-  <dependency mavenUrl="com.google.android.gms:firebase-config:8.5.1"/>
+  <dependency mavenUrl="com.google.android.gms:firebase-config:8.5.5"/>
 </recipe>
