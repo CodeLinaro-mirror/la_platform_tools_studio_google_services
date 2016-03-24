@@ -181,7 +181,7 @@
       </step>
       <step label="Launch the intent">
         <stepElement>
-          <section><![CDATA[Start by building an Intent using the <a href="https://developers.google.com/android/reference/com/google/android/gms/appinvite/AppInviteInvitation.IntentBuilder">AppInviteInvitation.IntentBuilder</a> class.]]></section>
+          <section><![CDATA[Start by creating a button or link for your users to invite their friends. Launch the following Intent in the onClickListener. This code uses <a href="https://developers.google.com/android/reference/com/google/android/gms/appinvite/AppInviteInvitation.IntentBuilder">AppInviteInvitation.IntentBuilder</a> to create the invitation once you define the image and text fields.]]></section>
         </stepElement>
         <stepElement>
           <code><![CDATA[private void onInviteClicked() {
@@ -194,13 +194,10 @@
     startActivityForResult(intent, REQUEST_INVITE);
 }]]></code>
         </stepElement>
-        <stepElement>
-          <section>Copy this code to your button's click listener.</section>
-        </stepElement>
       </step>
       <step label="Listen for results">
         <stepElement>
-          <section><![CDATA[Once the user selects the contacts to invite, invites are sent via email or SMS. Your app then receives a callback to <a href="http://developer.android.com/intl/pt-br/reference/android/app/Activity.html#onActivityResult(int, int, android.content.Intent)">onActivityResult</a>.]]></section>
+          <section><![CDATA[Once the user selects the contacts to invite, invites are sent via email or SMS. The code below will process the callback in <a href="http://developer.android.com/intl/pt-br/reference/android/app/Activity.html#onActivityResult(int, int, android.content.Intent)">onActivityResult</a>, put it in the same activity as your 'Invite' button.]]></section>
         </stepElement>
         <stepElement>
           <code><![CDATA[@Override
