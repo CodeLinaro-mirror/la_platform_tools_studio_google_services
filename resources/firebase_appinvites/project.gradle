@@ -1,5 +1,0 @@
-buildscript {
-  dependencies {
-    classpath 'com.google.gms:google-services:1.5.1-beta3'
-  }
-}

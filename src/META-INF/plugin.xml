@@ -14,7 +14,7 @@
   ~ limitations under the License.
   -->
 <idea-plugin version="2">
-  <id>com.gooogle.services</id>
+  <id>com.google.services</id>
   <name>Google Services</name>
   <version>0.1</version>
   <vendor>Google</vendor>
@@ -32,22 +32,9 @@
 
   <depends>org.jetbrains.android</depends>
   <depends>com.google.gct.login</depends>
-  <depends>com.google.services.firebase</depends>
 
   <extensions defaultExtensionNs="com.android.tools.idea.structure.services">
     <developerServiceCreators implementation="com.google.services.GoogleServiceCreators"/>
-    <developerServiceCreators implementation="com.google.services.FirebaseServiceCreators"/>
-    <actionStateManager implementation="com.google.services.firebase.DependencyStateManager"/>
-    <actionHandler implementation="com.google.services.firebase.AddDependencyAction"/>
-    <actionHandler implementation="com.google.services.firebase.LaunchConnectAction"/>
-  </extensions>
-
-  <extensions defaultExtensionNs="com.google.gct.login">
-    <googleLoginListener implementation="com.google.services.GoogleServiceLoginListener"/>
-  </extensions>
-
-  <extensions defaultExtensionNs="com.android.logcat">
-    <filterProvider implementation="com.google.services.FirebaseLogcatFilterProvider"/>
   </extensions>
 
   <application-components>
@@ -59,13 +46,6 @@
   </project-components>
 
   <actions>
-    <action
-        id="DeveloperServices.Firebase"
-        class="com.google.services.firebase.FirebaseOpenSidePanel"
-        text="Firebase"
-        description="Add Firebase to your app">
-      <add-to-group group-id="AndroidToolsGroup"/>
-    </action>
   </actions>
 
 </idea-plugin>
