@@ -18,7 +18,6 @@ package com.google.services.creators;
 import com.android.tools.idea.structure.services.DeveloperServiceCreator;
 import com.android.tools.idea.structure.services.DeveloperServiceCreators;
 import com.android.tools.idea.structure.services.ServiceBundle;
-import com.intellij.util.ArrayUtil;
 import org.jetbrains.annotations.NotNull;
 
 import javax.xml.bind.JAXBException;
@@ -36,6 +35,9 @@ import java.util.List;
  * {@code getResourceConfigFileName()}.
  */
 public abstract class FileServiceCreators implements DeveloperServiceCreators {
+
+  protected abstract DeveloperServiceCreator getServiceCreator(final String resourceRoot,
+                                                               final List<String> resources);
 
   /**
    * XML file resource name that will be used to configure the creators returned from this class.
@@ -83,36 +85,11 @@ public abstract class FileServiceCreators implements DeveloperServiceCreators {
     }
   }
 
-  private static List<DeveloperServiceCreator> generateCreators(@NotNull ServiceBundle serviceBundle) {
+  private List<DeveloperServiceCreator> generateCreators(@NotNull ServiceBundle serviceBundle) {
     ArrayList<DeveloperServiceCreator> creators = new ArrayList<DeveloperServiceCreator>();
     for (ServiceBundle.Service service : serviceBundle.getServices()) {
-      creators.add(createAnonStaticClass(service.getResourceRoot(), service.getResources()));
+      creators.add(getServiceCreator(service.getResourceRoot(), service.getResources()));
     }
     return creators;
-  }
-
-  /**
-   * This approach is required because {@code DeveloperServiceCreators} abstract class has a constructor that sets final member variables
-   * based on abstract getter methods. A subclasses' constructor therefore can't initialize member variables for the implemented abstract
-   * methods to use, therefore an anonymouse class was needed for now.
-   *
-   * TODO: Refactor the DeveloperServiceCreator class to make this unnecessary.
-   */
-  private static DeveloperServiceCreator createAnonStaticClass(final String resourceRoot,
-                                                               final List<String> resources) {
-    // Ensure only one copy of array is created despite multiple calls to getResources().
-    final String[] resourceArray = ArrayUtil.toStringArray(resources);
-    return new GoogleServiceCreator() {
-      @NotNull
-      @Override
-      protected String getResourceRoot() {
-        return resourceRoot;
-      }
-      @NotNull
-      @Override
-      protected String[] getResources() {
-        return resourceArray;
-      }
-    };
   }
 }
