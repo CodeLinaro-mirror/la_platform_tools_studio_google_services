@@ -16,27 +16,63 @@
 package com.google.services;
 
 import com.android.tools.idea.structure.services.DeveloperServiceCreator;
-import com.android.tools.idea.structure.services.DeveloperServiceCreators;
-import com.google.common.collect.ImmutableSet;
-import com.google.services.creators.*;
+import com.android.tools.idea.structure.services.DeveloperServiceMap;
+import com.google.services.creators.FileServiceCreators;
+import com.google.services.creators.GoogleServiceCreator;
+import com.google.services.google.GoogleServicesPanel;
+import com.intellij.util.ArrayUtil;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Collection;
+import javax.swing.*;
+import java.util.List;
 
 /**
  * Extension for Android Studio which provides helpers that initialize developer services related
  * to the Google brand.
  */
-public final class GoogleServiceCreators implements DeveloperServiceCreators {
+public final class GoogleServiceCreators extends FileServiceCreators {
+
+  private static final String SERVICE_CONFIG_FILENAME = "/google_service_bundle.xml";
+
+  /**
+   * This approach is required because {@code DeveloperServiceCreators} abstract class has a constructor that sets final member variables
+   * based on abstract getter methods. A subclasses' constructor therefore can't initialize member variables for the implemented abstract
+   * methods to use, therefore an anonymouse class was needed for now.
+   *
+   * TODO: Refactor the DeveloperServiceCreator class to make this unnecessary.
+   */
   @Override
+  protected DeveloperServiceCreator getServiceCreator(String resourceRoot, List<String> resources) {
+      // Ensure only one copy of array is created despite multiple calls to getResources().
+      final String[] resourceArray = ArrayUtil.toStringArray(resources);
+      return new GoogleServiceCreator() {
+        @NotNull
+        @Override
+        protected String getResourceRoot() {
+          return resourceRoot;
+        }
+        @NotNull
+        @Override
+        protected String[] getResources() {
+          return resourceArray;
+        }
+      };
+  }
+
+  @Override
+  protected String getResourceConfigFileName() {
+    return SERVICE_CONFIG_FILENAME;
+  }
+
+  @Override
+  public String getBundleId() {
+    return "DeveloperServices.Google";
+  }
+
   @NotNull
-  public Collection<? extends DeveloperServiceCreator> getCreators() {
-    return ImmutableSet.of(
-      new AdMobServiceCreator(),
-      new AnalyticsServiceCreator(),
-      new CloudMessagingServiceCreator(),
-      new FirebaseServiceCreator(),
-      new IdentityServiceCreator()
-    );
+  @Override
+  public JTabbedPane getPanel(@NotNull DeveloperServiceMap serviceMap) {
+    // Stub.
+    return new GoogleServicesPanel();
   }
 }

@@ -14,7 +14,7 @@
   ~ limitations under the License.
   -->
 <idea-plugin version="2">
-  <id>com.gooogle.services</id>
+  <id>com.google.services</id>
   <name>Google Services</name>
   <version>0.1</version>
   <vendor>Google</vendor>
@@ -37,10 +37,6 @@
     <developerServiceCreators implementation="com.google.services.GoogleServiceCreators"/>
   </extensions>
 
-  <extensions defaultExtensionNs="com.google.gct.login">
-    <googleLoginListener implementation="com.google.services.GoogleServiceLoginListener"/>
-  </extensions>
-
   <application-components>
     <!-- Add your application components here -->
   </application-components>
@@ -50,7 +46,6 @@
   </project-components>
 
   <actions>
-    <!-- Add your actions here -->
   </actions>
 
 </idea-plugin>
