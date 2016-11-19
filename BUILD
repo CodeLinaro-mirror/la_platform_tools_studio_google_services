@@ -19,7 +19,7 @@ iml_module(
         "//tools/idea/.idea/libraries:google-api-java-client",
         "//tools:idea.platform-api[module]",
         "//tools/studio/google/cloud/tools/google-login-plugin:google-login-as[module]",
-        "//tools/adt/idea/observable:observable[module]",
+        "//tools/adt/idea/observable[module]",
     ],
 )
 
