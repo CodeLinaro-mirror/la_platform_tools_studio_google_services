@@ -10,7 +10,7 @@ iml_module(
     # do not sort: must match IML order
     deps = [
         "//tools/idea/.idea/libraries:Guava",
-        "//tools/adt/idea:android[module]",
+        "//tools/adt/idea/android[module]",
         "//tools:idea.extensions[module]",
         "//tools:idea.core-api[module]",
         "//tools:idea.annotations[module]",
