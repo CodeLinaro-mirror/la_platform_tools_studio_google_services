@@ -25,12 +25,6 @@
     <resource>recipe.xml</resource>
     <resource>logo_admob_color_2x_web_32dp.png</resource>
   </service>
-  <service name="Google Cloud Messaging"
-           resourceRoot="/cloud_messaging">
-    <resource>service.xml</resource>
-    <resource>recipe.xml</resource>
-    <resource>logo_gcm_color_2x_web_32dp.png</resource>
-  </service>
   <service name="Identity"
            resourceRoot="/identity">
     <resource>service.xml</resource>
