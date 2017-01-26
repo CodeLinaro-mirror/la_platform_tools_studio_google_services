@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<service
+    format="1"
+    category="Notifications"
+    name="Firebase Cloud Messaging"
+    id="firebase_cloud_messaging"
+    description="Allows you to send and receive data between your server and your users' devices. Open up the Firebase assistant under the Tools menu for more options."
+    learnMore="https://firebase.google.com/docs/cloud-messaging/"
+    icon="logo_fcm_color_2x_web_32dp.png"
+    execute="recipe.xml">
+</service>
