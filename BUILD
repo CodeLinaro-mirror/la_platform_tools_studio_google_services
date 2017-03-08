@@ -3,7 +3,6 @@ load("//tools/base/bazel:bazel.bzl", "iml_module")
 iml_module(
     name = "google-services",
     srcs = ["src"],
-    javacopts = ["-extra_checks:off"],
     resources = ["resources"],
     tags = ["managed"],
     visibility = ["//visibility:public"],
