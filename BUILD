@@ -15,7 +15,6 @@ iml_module(
         "//tools/idea/platform/annotations[module]",
         "//tools/idea/.idea/libraries:JUnit4[test]",
         "//tools/studio/google/services:lib/google-api-services-analytics-v3-rev115-1.20.0",
-        "//tools/idea/.idea/libraries:google-api-java-client",
         "//tools/idea/platform/platform-api[module]",
         "//tools/studio/google/cloud/tools/google-login-plugin:google-login-as[module]",
         "//tools/adt/idea/observable[module]",
