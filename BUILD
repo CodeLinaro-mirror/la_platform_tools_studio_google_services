@@ -3,6 +3,8 @@ load("//tools/base/bazel:bazel.bzl", "iml_module")
 iml_module(
     name = "google-services",
     srcs = ["src"],
+    bundle_data = glob(["lib/licenses/**"]),
+    iml_files = ["google-services.iml"],
     resources = ["resources"],
     tags = ["managed"],
     visibility = ["//visibility:public"],
