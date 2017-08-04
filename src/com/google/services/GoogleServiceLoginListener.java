@@ -15,8 +15,8 @@
  */
 package com.google.services;
 
-import com.android.tools.idea.ui.properties.core.BoolValueProperty;
-import com.android.tools.idea.ui.properties.core.ObservableBool;
+import com.android.tools.idea.observable.core.BoolValueProperty;
+import com.android.tools.idea.observable.core.ObservableBool;
 import com.google.gct.login.GoogleLogin;
 import com.google.gct.login.GoogleLoginListener;
 import com.intellij.openapi.extensions.Extensions;

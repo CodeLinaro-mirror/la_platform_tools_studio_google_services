@@ -17,14 +17,14 @@ package com.google.services.creators;
 
 import com.android.tools.idea.structure.services.DeveloperServiceCreator;
 import com.android.tools.idea.structure.services.ServiceContext;
-import com.android.tools.idea.ui.properties.core.ObservableBool;
-import com.android.tools.idea.ui.properties.core.StringValueProperty;
+import com.android.tools.idea.observable.core.ObservableBool;
+import com.android.tools.idea.observable.core.StringValueProperty;
 import com.google.gct.login.GoogleLogin;
 import com.google.gct.login.InvalidThreadTypeException;
 import com.google.services.GoogleServiceLoginListener;
 import org.jetbrains.annotations.NotNull;
 
-import static com.android.tools.idea.ui.properties.expressions.bool.BooleanExpressions.not;
+import static com.android.tools.idea.observable.expressions.bool.BooleanExpressions.not;
 
 /**
  * Base class for any developer service creator that relies on some additional Google specific
