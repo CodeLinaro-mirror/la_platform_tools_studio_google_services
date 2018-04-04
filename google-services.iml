@@ -10,10 +10,10 @@
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="Guava" level="project" />
-    <orderEntry type="module" module-name="android" />
-    <orderEntry type="module" module-name="extensions" />
-    <orderEntry type="module" module-name="core-api" />
-    <orderEntry type="module" module-name="annotations" />
+    <orderEntry type="module" module-name="intellij.android" />
+    <orderEntry type="module" module-name="intellij.platform.extensions" />
+    <orderEntry type="module" module-name="intellij.platform.core" />
+    <orderEntry type="module" module-name="intellij.platform.annotations.java5" />
     <orderEntry type="library" scope="TEST" name="JUnit4" level="project" />
     <orderEntry type="module-library">
       <library>
@@ -24,8 +24,8 @@
         <SOURCES />
       </library>
     </orderEntry>
-    <orderEntry type="module" module-name="platform-api" />
+    <orderEntry type="module" module-name="intellij.platform.ide" />
     <orderEntry type="module" module-name="google-login-as" />
-    <orderEntry type="module" module-name="observable" />
+    <orderEntry type="module" module-name="intellij.android.observable" />
   </component>
 </module>
