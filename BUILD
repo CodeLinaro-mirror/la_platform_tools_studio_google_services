@@ -1,12 +1,12 @@
 load("//tools/base/bazel:bazel.bzl", "iml_module")
 
+# managed by go/iml_to_build
 iml_module(
     name = "google-services",
     srcs = ["src"],
     bundle_data = glob(["lib/licenses/**"]),
     iml_files = ["google-services.iml"],
     resources = ["resources"],
-    tags = ["managed"],
     visibility = ["//visibility:public"],
     # do not sort: must match IML order
     runtime_deps = [
@@ -33,9 +33,9 @@ iml_module(
     ],
 )
 
+# managed by go/iml_to_build
 java_import(
     name = "lib/google-api-services-analytics-v3-rev115-1.20.0",
     jars = ["lib/google-api-services-analytics-v3-rev115-1.20.0.jar"],
-    tags = ["managed"],
     visibility = ["//visibility:public"],
 )
